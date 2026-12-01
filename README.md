@@ -60,3 +60,21 @@ Página da marca **VÍDERA Publicidade** (“Extrair o melhor de cada marca”),
 - Créditos BRITTO* GROUP no topo, em uma seção final e no rodapé.
 
 Endereço com o GitHub Pages ativado: `https://gabritomelo10-create.github.io/clinicaanmar/videra/`
+
+---
+
+## Noël Sucré — campanha de Natal da Tete Ateliê Sucré (`/noel/`)
+
+Página da campanha **Noël Sucré** (“Celebre o que torna a vida mais doce.”), feita a partir da pasta TETE ATELIÊ SUCRÉ › DESDOBRAMENTOS NOËL SUCRÉ no Drive: mockups aprovados, padrão gráfico oficial, logotipo vetorial (fita) e texto do catálogo de 12 páginas.
+
+- **Abertura** em veludo com o padrão de losangos dourados que acende sob o mouse, neve dourada e luzes desfocadas em profundidade. O “o” do logotipo é o enfeite: ele balança com o mouse, com o clique e com a rolagem.
+- **Conceito do logotipo** (rolagem fixa): o fio dourado desce, o enfeite cai, a estrela brilha, as letras formam “Noël” e “Sucré” assina.
+- **Padrão gráfico** interativo: acende ao passar o mouse, clique para uma onda de losangos; fundos creme, veludo e pinheiro.
+- **Cores** numa caixa de macarons que se abre na rolagem; clique em cada macaron para ver o tom e copiar o código.
+- **Tipografia** com campo para escrever uma mensagem de Natal.
+- **Coleção** (catálogo p. 03–10), **Advento Sucré** com 24 gavetas que abrem, **galeria giratória** das embalagens, **digital** (celular + feed), **jornada** (pré-venda → presente → “Um carinho de volta”).
+- Créditos BRITTO* GROUP no topo, em uma seção final e no rodapé.
+
+Imagens em `noel/assets/` (JPG otimizados dos mockups aprovados); cada uma também aponta para o arquivo original no Drive.
+
+Endereço com o GitHub Pages ativado: `https://gabritomelo10-create.github.io/clinicaanmar/noel/`

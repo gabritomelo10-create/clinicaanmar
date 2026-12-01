@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noël Sucré · Campanha</title>
+  <meta name="description" content="Noël Sucré — a coleção de Natal da Tete Ateliê Sucré. Celebre o que torna a vida mais doce.">
+  <meta name="theme-color" content="#5E0F17">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='58' r='38' fill='%23B8862F'/%3E%3Cpath d='M50 34A24 24 0 0 0 74 58A24 24 0 0 0 50 82A24 24 0 0 0 26 58A24 24 0 0 0 50 34Z' fill='%23FBF3E4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="is-loading">
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner"><div class="loader__logo" data-logo="loader"></div></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em></em></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav">
+    <a href="#topo" class="nav__logo" aria-label="Noël Sucré — início" data-logo="nav"></a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#conceito">Conceito</a>
+      <a href="#padrao">Padrão</a>
+      <a href="#cores">Cores</a>
+      <a href="#colecao">Coleção</a>
+      <a href="#embalagens">Embalagens</a>
+      <a href="#digital">Digital</a>
+    </nav>
+    <button class="nav__menu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="topo">
+
+    <!-- Abertura -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__light"></div>
+        <svg class="hero__pattern"></svg>
+        <canvas class="hero__fx"></canvas>
+      </div>
+      <div class="hero__content">
+        <p class="hero__kicker reveal">Tete Ateliê Sucré apresenta</p>
+        <h1 class="hero__logo" data-logo="hero" aria-label="Noël Sucré"></h1>
+        <p class="hero__tag" data-split>Celebre o que torna<br>a vida mais doce.</p>
+        <p class="hero__sub reveal">Coleção de Natal · Macarons natalinos · Presentes com afeto</p>
+      </div>
+      <a class="credit-box reveal" href="#credito">
+        <span class="credit-box__ast" aria-hidden="true">*</span>
+        <span><small>Campanha desenvolvida por</small><strong>BRITTO* GROUP</strong></span>
+      </a>
+      <p class="hero__hint reveal" aria-hidden="true">Mexa no enfeite · role para abrir</p>
+    </section>
+
+    <!-- Manifesto -->
+    <section class="manifesto">
+      <div class="manifesto__media" data-mk="postLancamento"></div>
+      <div class="manifesto__text">
+        <p class="eyebrow">A campanha</p>
+        <p class="manifesto__big" data-words><em>Muitas formas de dizer carinho.</em> Para quem torna os dias mais doces — macarons natalinos e presentes com afeto.</p>
+        <ul class="facts">
+          <li><b data-count="26">26</b><span>peças com arte final</span></li>
+          <li><b data-count="12">12</b><span>páginas de catálogo</span></li>
+          <li><b data-count="24">24</b><span>gavetas no Advento</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 01 · Conceito: o enfeite que vira logo -->
+    <section class="conceito" id="conceito">
+      <div class="conceito__pin">
+        <p class="eyebrow conceito__eyebrow">01 · Conceito do logotipo</p>
+        <div class="cstage">
+          <div class="clogo" data-logo="conceito"></div>
+        </div>
+        <div class="ccaps">
+          <p class="ccap">Tudo começa com um <em>fio dourado</em>…</p>
+          <p class="ccap">…que segura o enfeite mais querido da árvore.</p>
+          <p class="ccap">Dentro dele, a <em>estrela</em> — o brilho que guia o Natal.</p>
+          <p class="ccap">O enfeite vira o <em>“o”</em> de Noël: o Natal, em francês.</p>
+          <p class="ccap"><em>Sucré</em>: doce. A assinatura do ateliê fecha a coleção.</p>
+        </div>
+        <ol class="csteps" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+      </div>
+    </section>
+
+    <!-- 02 · Padrão -->
+    <section class="padrao" id="padrao">
+      <div class="head head--row">
+        <div>
+          <p class="eyebrow">02 · Padrão gráfico</p>
+          <h2 class="h2">Losangos que<br><em>brilham</em> ao toque.</h2>
+        </div>
+        <p class="lead">O padrão oficial nasce da estrela: losangos dourados em volta de um centro, como cristais de neve. Passe o mouse para acender; clique para fazer nevar.</p>
+      </div>
+      <div class="pat">
+        <svg class="pat__svg" role="img" aria-label="Padrão gráfico Noël Sucré, losangos dourados"></svg>
+        <div class="pat__ctrl">
+          <div class="seg" role="radiogroup" aria-label="Fundo do padrão">
+            <button role="radio" aria-checked="true" data-bg="creme">Creme</button>
+            <button role="radio" aria-checked="false" data-bg="veludo">Veludo</button>
+            <button role="radio" aria-checked="false" data-bg="pinheiro">Pinheiro</button>
+          </div>
+          <span class="pat__note">Aplicado em caixas, fita, lacre, vale-presente e posts</span>
+        </div>
+      </div>
+      <div class="pat__apps">
+        <figure class="tile" data-mk="fita"><figcaption>Fita personalizada</figcaption></figure>
+        <figure class="tile" data-mk="lacre"><figcaption>Adesivo de lacre</figcaption></figure>
+        <figure class="tile" data-mk="vale"><figcaption>Vale-presente</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 03 · Cores (macarons) -->
+    <section class="cores" id="cores">
+      <div class="head">
+        <p class="eyebrow">03 · Cores</p>
+        <h2 class="h2">Uma caixa de <em>macarons</em><br>é a nossa paleta.</h2>
+      </div>
+      <div class="palette">
+        <div class="mbox" aria-label="Paleta em macarons">
+          <div class="mbox__lid" aria-hidden="true"></div>
+          <div class="mbox__grid"></div>
+        </div>
+        <div class="swatch-info" aria-live="polite">
+          <span class="swatch-info__chip"></span>
+          <h3></h3>
+          <p></p>
+          <button class="swatch-info__hex" type="button" data-cursor="Copiar"></button>
+        </div>
+      </div>
+      <div class="toast" role="status"></div>
+    </section>
+
+    <!-- 04 · Tipografia -->
+    <section class="tipo">
+      <div class="head">
+        <p class="eyebrow">04 · Tipografia</p>
+        <h2 class="h2">Serifa clássica,<br><em>com afeto.</em></h2>
+      </div>
+      <div class="tipo__grid">
+        <div class="tipo__card tipo__card--serif">
+          <span class="tipo__aa">Aa</span>
+          <div><h3>Serifa de títulos</h3><p>Elegante e calorosa, como um convite de Natal. Usada nos nomes e nas frases.</p></div>
+        </div>
+        <div class="tipo__card tipo__card--sans">
+          <span class="tipo__aa">Aa</span>
+          <div><h3>Versalete espaçado</h3><p>S U C R É — leve, aberta, para assinaturas, chamadas e informações.</p></div>
+        </div>
+        <label class="tipo__tester">
+          <span class="sr-only">Escreva uma mensagem</span>
+          <input type="text" value="Feliz Natal, com carinho." maxlength="40" spellcheck="false">
+          <small>Escreva sua mensagem de Natal</small>
+        </label>
+      </div>
+    </section>
+
+    <!-- 05 · Coleção -->
+    <section class="colecao" id="colecao">
+      <div class="head head--row">
+        <div>
+          <p class="eyebrow">05 · Coleção de Natal</p>
+          <h2 class="h2">Muitas formas de<br><em>dizer carinho.</em></h2>
+        </div>
+        <p class="lead">Para quem torna os dias mais doces. Valores sob consulta; sabores, composições e prazos são confirmados no atendimento.</p>
+      </div>
+      <div class="products"></div>
+    </section>
+
+    <!-- Advento interativo -->
+    <section class="advento">
+      <div class="advento__media" data-mk="advento"></div>
+      <div class="advento__body">
+        <p class="eyebrow">Advento Sucré · catálogo p. 08</p>
+        <h2 class="h2">A espera também<br><em>pode ser doce.</em></h2>
+        <p class="lead">Uma árvore com 24 gavetas numeradas para transformar a espera em descobertas. Abra as gavetas abaixo.</p>
+        <div class="doors"></div>
+      </div>
+    </section>
+
+    <!-- 06 · Embalagens (galeria giratória) -->
+    <section class="carousel" id="embalagens">
+      <div class="head head--row">
+        <div><p class="eyebrow">06 · Embalagens e gráfica</p><h2 class="h2">Presentes que<br><em>giram</em> de mão em mão.</h2></div>
+        <p class="lead">Arraste para girar · clique para ampliar</p>
+      </div>
+      <div class="carousel__stage" data-cursor="Arraste" tabindex="0" aria-label="Galeria de embalagens; use as setas do teclado">
+        <div class="carousel__glow" aria-hidden="true"></div>
+        <div class="carousel__ring-wrap"><div class="carousel__ring"></div></div>
+        <div class="carousel__floor" aria-hidden="true"></div>
+      </div>
+      <div class="carousel__bar">
+        <button class="carousel__nav" data-dir="-1" aria-label="Anterior">←</button>
+        <div class="carousel__caption" aria-live="polite"><h3></h3><p></p></div>
+        <button class="carousel__nav" data-dir="1" aria-label="Próximo">→</button>
+      </div>
+    </section>
+
+    <!-- Frase -->
+    <section class="quote">
+      <div class="quote__media" data-mk="capaCatalogo"></div>
+      <div class="quote__shade"></div>
+      <blockquote class="quote__text">
+        <p data-split>Todo carinho merece<br>ser lembrado.</p>
+      </blockquote>
+    </section>
+
+    <!-- 07 · Digital -->
+    <section class="digital" id="digital">
+      <div class="head head--row">
+        <div><p class="eyebrow">07 · Redes sociais e digital</p><h2 class="h2">A campanha<br><em>no celular.</em></h2></div>
+        <p class="lead">Feed, stories, WhatsApp e destaques. Toque nos posts para trocar a tela.</p>
+      </div>
+      <div class="digital__wrap">
+        <div class="phone">
+          <div class="phone__screen"><div class="phone__img"></div></div>
+          <div class="phone__notch" aria-hidden="true"></div>
+        </div>
+        <div class="feed"></div>
+      </div>
+    </section>
+
+    <!-- Jornada -->
+    <section class="jornada">
+      <div class="head">
+        <p class="eyebrow">08 · Jornada</p>
+        <h2 class="h2">Do convite<br><em>ao agradecimento.</em></h2>
+      </div>
+      <ol class="steps"></ol>
+    </section>
+
+    <!-- Fim -->
+    <section class="fim">
+      <div class="fim__media" data-mk="postCaixas"></div>
+      <div class="fim__shade"></div>
+      <div class="fim__content">
+        <div class="fim__logo" data-logo="fim"></div>
+        <p class="fim__tag">Celebre o que torna a vida mais doce.</p>
+        <p class="fim__handle">@tete.ateliersucre</p>
+      </div>
+    </section>
+
+    <!-- Crédito BRITTO* GROUP -->
+    <section class="credito" id="credito">
+      <p class="eyebrow">Créditos</p>
+      <p class="credito__lead">Campanha criada e desenvolvida por</p>
+      <div class="credito__mark" aria-label="BRITTO* GROUP">
+        <span class="cm-word">BRITTO</span><span class="cm-ast">*</span><span class="cm-word">GROUP</span>
+      </div>
+      <ul class="credito__list">
+        <li><b>Conceito</b><span>Noël Sucré</span></li>
+        <li><b>Identidade</b><span>Logo, padrão e paleta</span></li>
+        <li><b>Embalagens</b><span>Caixas, fita, lacre e vale</span></li>
+        <li><b>Digital</b><span>Posts, stories e catálogo</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Noël Sucré · Tete Ateliê Sucré · Natal 2026</span>
+    <span>Feito por <a href="#credito"><b>BRITTO* GROUP</b></a></span>
+  </footer>
+
+  <div class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <button class="lightbox__close" aria-label="Fechar">✕</button>
+    <button class="lightbox__prev" aria-label="Anterior">←</button>
+    <figure class="lightbox__fig"><div class="lightbox__media"></div><figcaption></figcaption></figure>
+    <button class="lightbox__next" aria-label="Próxima">→</button>
+  </div>
+
+  <script>setTimeout(function () { var l = document.querySelector('.loader'); if (l && document.body.classList.contains('is-loading')) { l.remove(); document.body.classList.remove('is-loading'); document.querySelectorAll('.reveal').forEach(function (e) { e.style.opacity = 1; }); } }, 8000);</script>
+</body>
+</html>
