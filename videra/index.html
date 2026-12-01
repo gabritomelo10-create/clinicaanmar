@@ -9,7 +9,6 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo-branca-principal.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://lh3.googleusercontent.com">
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">
@@ -33,19 +32,18 @@
   <header class="nav">
     <a href="#topo" class="nav__logo" aria-label="VÍDERA — início" data-logo></a>
     <nav class="nav__links" aria-label="Seções">
-      <a href="#origem">Origem</a>
-      <a href="#fundadoras">Fundadoras</a>
-      <a href="#pilares">Pilares</a>
-      <a href="#identidade">Identidade</a>
-      <a href="#showroom">3D</a>
-      <a href="#aplicacoes">Aplicações</a>
+      <a href="#conceito">Logo</a>
+      <a href="#elementos">Elementos</a>
+      <a href="#tipografia">Tipografia</a>
+      <a href="#cores">Cores</a>
+      <a href="#mockups">Mockups</a>
     </nav>
     <button class="nav__menu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
   </header>
 
   <main id="topo">
 
-    <!-- 1 · Abertura: o cartão em cena, a logo por cima -->
+    <!-- Abertura: pattern oficial sobre o degradê da marca -->
     <section class="hero">
       <div class="hero__bg" aria-hidden="true">
         <div class="hero__grad"></div>
@@ -64,43 +62,30 @@
       <span class="hero__scroll" aria-hidden="true">Role</span>
     </section>
 
-    <!-- 2 · Origem: VIDERE, ser visto -->
+    <!-- Origem: VIDERE entra em foco -->
     <section class="origem" id="origem">
-      <div class="origem__text">
+      <div class="origem__pin">
         <p class="eyebrow">Origem do nome</p>
-        <h2 class="mega">Videre</h2>
+        <h2 class="mega focus-word">Videre</h2>
         <p class="latin">latim</p>
         <ul class="meanings"><li>ser visto</li><li>ser notado</li><li>ser percebido</li></ul>
         <p class="morph" aria-label="Videre, Vídera, Vida"><span>Videre</span><i>→</i><span>Vídera</span><i>→</i><span>Vida</span></p>
       </div>
-      <figure class="origem__img focus" data-mk="agenda" data-crop></figure>
     </section>
 
-    <!-- 3 · Frase-manifesto sobre imagem -->
-    <section class="quote quote--camisa">
-      <div class="quote__media" data-mk="camisa"></div>
-      <blockquote class="quote__text" data-split>Quando alguém te enxerga de verdade,<br>você se sente <em>vivo.</em></blockquote>
-    </section>
-
-    <!-- 4 · Fundadoras -->
+    <!-- Fundadoras -->
     <section class="founders" id="fundadoras">
       <div class="head">
         <p class="eyebrow">Fundadoras</p>
         <h2 class="h2"><span class="syl syl--v">VÍ</span>tória + <span class="syl syl--r">RA</span>quel</h2>
       </div>
       <div class="founders__grid"></div>
-      <div class="founders__equals">
-        <span class="eq">=</span>
-        <div class="founders__logo" data-logo></div>
-      </div>
-      <p class="founders__line">De Vitória pra Raquel. De Raquel pra Vitória. <b>Movimento. Ação.</b></p>
-      <figure class="founders__card" data-mk="cartao" data-crop></figure>
     </section>
 
-    <!-- 4b · Conceito do logotipo: a história monta a logo (rolagem fixa) -->
+    <!-- 01 · Construção da logo (rolagem fixa) -->
     <section class="conceito" id="conceito">
       <div class="conceito__pin">
-        <p class="eyebrow">Conceito do logotipo</p>
+        <p class="eyebrow">01 · Construção da logo</p>
         <div class="cstage">
           <div class="clogo">
             <div data-logo></div>
@@ -126,7 +111,7 @@
         </div>
         <div class="ccaps">
           <p class="ccap">Seis letras. Uma palavra que nasce de <b>duas pessoas.</b></p>
-          <p class="ccap"><b class="o">VÍ</b> de Vitória. <b class="p">RA</b> de Raquel.</p>
+          <p class="ccap"><b>VÍ</b> de Vitória. <b class="p">RA</b> de Raquel.</p>
           <p class="ccap">De Vitória pra Raquel.</p>
           <p class="ccap">De Raquel pra Vitória.</p>
           <p class="ccap">O caminho entre as duas vira marca: <b>recortes em degradê</b>, do laranja ao roxo.</p>
@@ -136,19 +121,10 @@
       </div>
     </section>
 
-    <!-- 5 · Pilares -->
-    <section class="pilares" id="pilares">
-      <div class="head">
-        <p class="eyebrow">Os 3 pilares</p>
-        <h2 class="h2">Energia. Profundidade. <span class="grad">Memórias.</span></h2>
-      </div>
-      <div class="panels"></div>
-    </section>
-
-    <!-- 6 · Logotipo -->
-    <section class="identidade" id="identidade">
+    <!-- 01 · Versões da logo -->
+    <section class="identidade">
       <div class="head head--row">
-        <div><p class="eyebrow">Logotipo</p><h2 class="h2">Versões<br><span class="grad">da logo.</span></h2></div>
+        <div><p class="eyebrow">01 · Logotipo</p><h2 class="h2">Versões<br><span class="grad">da logo.</span></h2></div>
         <div class="versions" role="tablist">
           <button role="tab" aria-selected="true" data-v="principal">Branca principal</button>
           <button role="tab" aria-selected="false" data-v="preto-principal">Preto principal</button>
@@ -156,69 +132,94 @@
           <button role="tab" aria-selected="false" data-v="preto">Preto</button>
         </div>
       </div>
-      <div class="logo-split">
-        <div class="logo-stage" data-v="principal">
-          <div class="logo-stage__logo"></div>
-          <p class="logo-stage__hint">Passe o mouse: os recortes se soltam</p>
-        </div>
-        <figure class="logo-split__img" data-mk="camisa" data-crop></figure>
+      <div class="logo-stage" data-v="principal">
+        <div class="logo-stage__logo"></div>
+        <p class="logo-stage__hint">Passe o mouse: os recortes se soltam</p>
       </div>
     </section>
 
-    <!-- 7 · Cores -->
-    <section class="cores">
-      <div class="cores__img" data-mk="copos"></div>
-      <div class="cores__panel">
-        <p class="eyebrow">Cores</p>
-        <h2 class="h2"><span class="o">Laranja</span> é energia.<br><span class="p">Roxo</span> é profundidade.</h2>
-        <div class="stripes"></div>
-        <div class="gradbar" aria-hidden="true"></div>
-        <div class="toast" role="status" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- 8 · Tipografia -->
-    <section class="tipo">
-      <figure class="tipo__img" data-local="assets/tipografia.jpg" data-name="Bricolage Grotesque"></figure>
-      <div class="tipo__side">
-        <p class="eyebrow">Tipografia</p>
-        <h2 class="h2">Bricolage<br>Grotesque</h2>
-        <p class="tipo__weights"><span style="font-weight:400">Regular</span> <span style="font-weight:600">SemiBold</span> <span style="font-weight:700">Bold</span> <span style="font-weight:800">ExtraBold</span></p>
-        <p class="tipo__try" contenteditable="true" spellcheck="false">Se não for pra ir com energia, não é VÍDERA.</p>
-      </div>
-    </section>
-
-    <!-- 9 · Elementos gráficos -->
-    <section class="elementos">
+    <!-- 02 · Elementos visuais e pattern -->
+    <section class="elementos" id="elementos">
       <div class="head">
-        <p class="eyebrow">Elementos gráficos</p>
+        <p class="eyebrow">02 · Elementos visuais</p>
         <h2 class="h2">Uma forma para<br>cada <span class="grad">valor.</span></h2>
+        <p class="lead">Passe o mouse (ou toque) em cada valor para ver contra o que a VÍDERA declara guerra.</p>
       </div>
       <div class="values"></div>
-      <div class="elementos__grid">
-        <div>
-          <p class="elementos__lead">Juntos, os três valores formam o pattern da marca. Passe o mouse para ver cada forma trocar de lugar.</p>
-          <div class="legend"><span data-k="star">Energia</span><span data-k="tri">Profundidade</span><span data-k="frame">Memórias</span></div>
-          <div class="tiles" aria-label="Pattern interativo"></div>
+
+      <div class="lab">
+        <div class="lab__head">
+          <div>
+            <p class="eyebrow">02 · Pattern</p>
+            <h3 class="lab__title">Os três valores juntos formam o pattern.</h3>
+          </div>
+          <div class="lab__tools">
+            <div class="seg" role="group" aria-label="Destacar valor">
+              <button class="is-on" data-f="all">Todos</button>
+              <button data-f="frame">Energia</button>
+              <button data-f="tri">Profundidade</button>
+              <button data-f="star">Memórias</button>
+            </div>
+            <div class="seg" role="group" aria-label="Cor do pattern">
+              <button class="is-on" data-c="orange" aria-label="Laranja"><i style="background:#FD8B20"></i></button>
+              <button data-c="purple" aria-label="Roxo"><i style="background:#6A3FA0"></i></button>
+              <button data-c="white" aria-label="Branco"><i style="background:#F7F4EF"></i></button>
+            </div>
+            <button class="btn-ghost lab__shuffle">Embaralhar</button>
+          </div>
         </div>
-        <figure class="elementos__img" data-mk="papelaria"></figure>
+        <svg class="lab__grid" data-color="orange" aria-label="Pattern interativo"></svg>
       </div>
     </section>
 
-    <!-- 10 · Promessa sobre imagem -->
-    <section class="quote quote--posters">
-      <div class="quote__media" data-mk="posters"></div>
-      <div class="quote__box">
-        <p class="eyebrow">Promessa</p>
-        <blockquote class="quote__text quote__text--sm" data-split>Fazer sua marca ser percebida de verdade e transformar a jornada em <em>memória viva.</em></blockquote>
-        <div class="chips"><span>vida real</span><span>processos reais</span><span>histórias reais</span><span>marcas vivas</span><span>jornadas documentadas</span></div>
+    <!-- 03 · Tipografia -->
+    <section class="tipo" id="tipografia">
+      <div class="head head--row">
+        <div><p class="eyebrow">03 · Tipografia</p><h2 class="h2">Bricolage<br><span class="grad">Grotesque.</span></h2></div>
+        <p class="tipo__weights"><span style="font-weight:400">Regular</span> <span style="font-weight:600">SemiBold</span> <span style="font-weight:700">Bold</span> <span style="font-weight:800">ExtraBold</span></p>
       </div>
+      <div class="tester">
+        <div class="tester__controls">
+          <label>Peso <input type="range" id="t-weight" min="200" max="800" value="800"><output>800</output></label>
+          <label>Largura <input type="range" id="t-width" min="75" max="100" value="80"><output>80%</output></label>
+          <label>Tamanho <input type="range" id="t-size" min="24" max="160" value="96"><output>96</output></label>
+        </div>
+        <p class="tester__text" contenteditable="true" spellcheck="false">Se não for pra ir com energia, não é VÍDERA.</p>
+      </div>
+      <div class="glyphs" aria-hidden="true"></div>
     </section>
 
-    <!-- 11 · Showroom 3D -->
-    <section class="showroom" id="showroom">
+    <!-- 04 · Cores -->
+    <section class="cores" id="cores">
       <div class="head">
-        <p class="eyebrow">Showroom 3D</p>
+        <p class="eyebrow">04 · Cores</p>
+        <h2 class="h2"><span class="o">Laranja</span> é energia.<br><span class="p">Roxo</span> é profundidade.</h2>
+      </div>
+      <div class="mixer">
+        <div class="mixer__bar"><span class="mixer__knob" tabindex="0" role="slider" aria-label="Misturar laranja e roxo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></span></div>
+        <div class="mixer__labels"><span>Laranja · energia</span><button class="mixer__hex" aria-label="Copiar cor">#B2655F</button><span>Roxo · profundidade</span></div>
+      </div>
+      <div class="stripes"></div>
+      <p class="hint">Clique em uma cor para copiar o HEX.</p>
+      <div class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 05 · Mockups -->
+    <section class="mk-intro" id="mockups">
+      <div class="head">
+        <p class="eyebrow">05 · Mockups</p>
+        <h2 class="h2">A marca <span class="grad">em cena.</span></h2>
+      </div>
+    </section>
+
+    <section class="quote quote--camisa">
+      <div class="quote__media" data-mk="camisa"></div>
+      <blockquote class="quote__text" data-split>Quando alguém te enxerga de verdade,<br>você se sente <em>vivo.</em></blockquote>
+    </section>
+
+    <section class="showroom">
+      <div class="head">
+        <p class="eyebrow">05 · Showroom 3D</p>
         <h2 class="h2">Gire. Toque. <span class="grad">Experimente.</span></h2>
       </div>
       <div class="sr__viewport">
@@ -231,16 +232,24 @@
       </div>
     </section>
 
-    <!-- 12 · Aplicações -->
     <section class="apps" id="aplicacoes">
       <div class="head head--row">
-        <div><p class="eyebrow">Aplicações</p><h2 class="h2">A marca <span class="grad">em cena.</span></h2></div>
+        <div><p class="eyebrow">05 · Aplicações</p><h2 class="h2">Todos os <span class="grad">mockups.</span></h2></div>
         <p class="lead">Clique para ampliar.</p>
       </div>
       <div class="masonry"></div>
     </section>
 
-    <!-- 13 · Fechamento -->
+    <section class="quote quote--posters">
+      <div class="quote__media" data-mk="posters"></div>
+      <div class="quote__box">
+        <p class="eyebrow">Promessa</p>
+        <blockquote class="quote__text quote__text--sm" data-split>Fazer sua marca ser percebida de verdade e transformar a jornada em <em>memória viva.</em></blockquote>
+        <div class="chips"><span>vida real</span><span>processos reais</span><span>histórias reais</span><span>marcas vivas</span><span>jornadas documentadas</span></div>
+      </div>
+    </section>
+
+    <!-- Fechamento -->
     <section class="fim">
       <div class="fim__media" data-mk="agenda"></div>
       <div class="fim__content">
@@ -254,7 +263,7 @@
       </div>
     </section>
 
-    <!-- 14 · Créditos -->
+    <!-- Créditos -->
     <section class="credito" id="credito">
       <div class="credito__inner">
         <p class="eyebrow">Créditos do projeto</p>
@@ -281,5 +290,14 @@
     <figure class="lightbox__fig"><div class="lightbox__media"></div><figcaption></figcaption></figure>
     <button class="lightbox__nav lightbox__next" aria-label="Próxima">›</button>
   </div>
+  <script>
+    // garantia: se algum script externo não carregar, a abertura não trava a página
+    setTimeout(function () {
+      if (!document.body.classList.contains('is-loading')) return;
+      document.body.classList.remove('is-loading');
+      var l = document.querySelector('.loader'); if (l) l.remove();
+      document.querySelectorAll('.reveal').forEach(function (e) { e.style.opacity = 1; });
+    }, 8000);
+  </script>
 </body>
 </html>
