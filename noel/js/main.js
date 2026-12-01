@@ -1,5 +1,5 @@
 import { logoHTML, bauble, PIVOT } from './logo.js';
-import { MK, PRODUCTS, GALLERY, DIGITAL, STEPS, PALETTE, driveImg, driveThumb, driveView } from './data.js';
+import { MK, ART, STORIES, FEED, CONTATO, PRODUCTS, GALLERY, TIMELINE, NUMBERS, PALETTE, driveImg, driveThumb, driveView } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -34,7 +34,7 @@ function makeImg(m, { w = 1600 } = {}) {
 $$('[data-mk]').forEach((el) => {
   const m = MK[el.dataset.mk]; if (!m) return;
   el.prepend(makeImg(m));
-  if (el.classList.contains('tile')) el.addEventListener('click', () => openLightbox([m], 0));
+
 });
 
 // ── Split de texto ──────────────────────────────────────
@@ -149,20 +149,54 @@ hps.forEach((f) => f.addEventListener('click', () => openLightbox([MK[f.dataset.
 const fimPend = pendulum($('.fim__logo'));
 const navPend = pendulum($('.nav__logo'));
 
-// ── Coleção ─────────────────────────────────────────────
-$('.products').innerHTML = PRODUCTS.map((p, i) => `
-  <article class="product">
-    <div class="product__media" data-i="${i}" data-cursor="Ver"></div>
-    <div class="product__body">
-      <span class="product__num">${String(i + 1).padStart(2, '0')}</span>
-      <h3>${p.name}</h3>
-      <p class="product__tagline">${p.tagline}</p>
-      <p>${p.text}</p>
-      <ul class="product__tags">${p.tags.map((t) => `<li>${t}</li>`).join('')}</ul>
-    </div>
-  </article>`).join('');
-const PR_IMGS = PRODUCTS.map((p) => MK[p.mk]);
-$$('.product__media').forEach((el, i) => { el.appendChild(makeImg(PR_IMGS[i])); el.addEventListener('click', () => openLightbox(PR_IMGS, i)); });
+// ── Números do case ─────────────────────────────────────
+$('.numbers').innerHTML = NUMBERS.map((x) => `<li><b data-count="${x.n}">${x.n}</b><span>${x.l}</span></li>`).join('');
+
+// ── Pilares: fotos ──────────────────────────────────────
+$$('.pilar__img').forEach((el) => el.addEventListener('click', () => openLightbox([MK[el.dataset.mk]], 0)));
+
+// ── Desdobramentos: artes planas com filtro ─────────────
+const arts = $('.arts');
+arts.innerHTML = ART.map((a, i) => `<figure class="art" data-cat="${a.cat}" data-i="${i}" data-cursor="Ver"><div class="art__img"><img src="${a.local}" alt="${a.name}"></div><figcaption><b>${a.name}</b><span>${a.size}</span></figcaption></figure>`).join('');
+$$('.art', arts).forEach((f, i) => f.addEventListener('click', () => {
+  const vis = ART.filter((a) => !$$('.art', arts)[ART.indexOf(a)].classList.contains('is-out'));
+  openLightbox(vis, vis.indexOf(ART[i]));
+}));
+$$('.desd__filters button').forEach((b) => b.addEventListener('click', () => {
+  $$('.desd__filters button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+  const f = b.dataset.f, items = $$('.art', arts);
+  const first = items.map((el) => el.getBoundingClientRect());
+  items.forEach((el) => el.classList.toggle('is-out', f !== 'all' && el.dataset.cat !== f));
+  if (hasGsap) items.forEach((el, k) => { if (el.classList.contains('is-out')) return; const r = el.getBoundingClientRect(); gsap.fromTo(el, { x: first[k].left - r.left, y: first[k].top - r.top, opacity: first[k].width ? 1 : 0 }, { x: 0, y: 0, opacity: 1, duration: 0.7, ease: 'expo.out' }); });
+  ST.refresh();
+}));
+
+// ── Comparador cores × preto no branco ──────────────────
+const cmp = $('.compare__stage'), cmpB = $('.compare__b'), cmpH = $('.compare__handle');
+let cmpV = 50;
+const setCmp = (v) => { cmpV = Math.max(0, Math.min(100, v)); cmpB.style.clipPath = `inset(0 0 0 ${cmpV}%)`; cmpH.style.left = `${cmpV}%`; cmpH.setAttribute('aria-valuenow', Math.round(cmpV)); };
+const loadCmp = (k) => { $('.compare__a').src = `assets/case/cmp-${k}-cores.jpg`; $('img', cmpB).src = `assets/case/cmp-${k}-pb.jpg`; };
+loadCmp('advento'); setCmp(50);
+let cmpDrag = false;
+const cmpAt = (e) => { const r = cmp.getBoundingClientRect(); setCmp(((e.clientX - r.left) / r.width) * 100); };
+cmp.addEventListener('pointerdown', (e) => { cmpDrag = true; cmp.setPointerCapture(e.pointerId); cmpAt(e); });
+cmp.addEventListener('pointermove', (e) => cmpDrag && cmpAt(e));
+cmp.addEventListener('pointerup', () => (cmpDrag = false));
+cmpH.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') setCmp(cmpV - 5); if (e.key === 'ArrowRight') setCmp(cmpV + 5); });
+$$('.compare__pick button').forEach((b) => b.addEventListener('click', () => { $$('.compare__pick button').forEach((x) => x.setAttribute('aria-checked', String(x === b))); loadCmp(b.dataset.c); }));
+
+// ── Folha de contato ────────────────────────────────────
+const ctrack = $('.contact__track');
+ctrack.innerHTML = CONTATO.map((c, i) => `<figure class="contact__page" data-i="${i}"><img src="${c.local}" alt="${c.name}"><figcaption>${String(i * 28 + 1).padStart(3, '0')}–${String(Math.min(193, (i + 1) * 28)).padStart(3, '0')}</figcaption></figure>`).join('');
+$$('.contact__page').forEach((f, i) => f.addEventListener('click', () => openLightbox(CONTATO, i)));
+
+// ── Coleção fotografada: trilho ─────────────────────────
+const RAIL = PRODUCTS.map((p) => ({ ...MK[p.mk], name: p.name }));
+$('.rail__track').innerHTML = PRODUCTS.map((p, i) => `<figure class="rail__item" data-i="${i}" data-cursor="Ver"><figcaption><span>${String(i + 1).padStart(2, '0')}</span>${p.name}</figcaption></figure>`).join('');
+$$('.rail__item').forEach((f, i) => { f.prepend(makeImg(RAIL[i], { w: 900 })); f.addEventListener('click', () => openLightbox(RAIL, i)); });
+
+// ── Linha do tempo ──────────────────────────────────────
+$('.tl__track').innerHTML = TIMELINE.map((t) => `<li class="tl__item"><span class="tl__dot"></span><time>${t.d}</time><h3>${t.t}</h3><p>${t.p}</p></li>`).join('');
 
 // ── Cores: caixa de macarons ────────────────────────────
 const DECO = {
@@ -200,30 +234,35 @@ patSvg.addEventListener('click', (e) => {
     setTimeout(() => lightNear({ cells: [c] }, c.x, c.y, 1, 900), d / 0.9);
   });
 });
-$$('.seg button').forEach((b) => b.addEventListener('click', () => {
-  $$('.seg button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+$$('.pat .seg button').forEach((b) => b.addEventListener('click', () => {
+  $$('.pat .seg button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
   pat.dataset.bg = b.dataset.bg;
 }));
 
-// ── Digital: feed + celular ─────────────────────────────
-const phoneImg = $('.phone__img');
+// ── Digital: celular com stories e feed ─────────────────
+const phoneImg = $('.phone__img'), bars = $('.phone__bars');
 const feed = $('.feed');
-feed.innerHTML = DIGITAL.map((d, i) => `<button class="feed__item" data-i="${i}" aria-label="${MK[d].name}"><span>${MK[d].name}</span></button>`).join('');
-$$('.feed__item', feed).forEach((b, i) => b.prepend(makeImg(MK[DIGITAL[i]], { w: 600 })));
+let LIST = STORIES, phoneI = 0, phoneAuto = true;
 function showPhone(i) {
+  phoneI = i;
   $$('.feed__item', feed).forEach((b, k) => b.classList.toggle('is-active', k === i));
-  const old = $('.img', phoneImg); const nu = makeImg(MK[DIGITAL[i]], { w: 900 });
+  $$('i', bars).forEach((b, k) => b.classList.toggle('is-on', k <= i));
+  const old = $('.img', phoneImg); const nu = makeImg(LIST[i], { w: 900 });
   nu.style.opacity = 0; phoneImg.appendChild(nu);
   requestAnimationFrame(() => { nu.style.opacity = 1; if (old) { old.style.opacity = 0; setTimeout(() => old.remove(), 700); } });
 }
-$$('.feed__item', feed).forEach((b, i) => b.addEventListener('click', () => { showPhone(i); phoneAuto = false; }));
-let phoneI = 0, phoneAuto = true; showPhone(0);
-setInterval(() => { if (phoneAuto && !document.hidden) showPhone((phoneI = (phoneI + 1) % DIGITAL.length)); }, 3200);
-
-// ── Jornada ─────────────────────────────────────────────
-$('.steps').innerHTML = STEPS.map((s, i) => `<li class="step"><div class="step__img" data-i="${i}"></div><b>${String(i + 1).padStart(2, '0')}</b><h3>${s.name}</h3><p>${s.text}</p></li>`).join('');
-const ST_IMGS = STEPS.map((s) => MK[s.mk]);
-$$('.step__img').forEach((el, i) => { el.appendChild(makeImg(ST_IMGS[i], { w: 800 })); el.addEventListener('click', () => openLightbox(ST_IMGS, i)); });
+function setList(kind) {
+  LIST = kind === 'feed' ? FEED : STORIES;
+  $('.phone').classList.toggle('is-feed', kind === 'feed');
+  feed.classList.toggle('is-stories', kind !== 'feed');
+  feed.innerHTML = LIST.map((d, i) => `<button class="feed__item" data-i="${i}" aria-label="${d.name}"></button>`).join('');
+  bars.innerHTML = LIST.map(() => '<i></i>').join('');
+  $$('.feed__item', feed).forEach((b, i) => { b.prepend(makeImg(LIST[i], { w: 500 })); b.addEventListener('click', () => { showPhone(i); phoneAuto = false; }); });
+  showPhone(0);
+}
+$$('.digital__tabs button').forEach((b) => b.addEventListener('click', () => { $$('.digital__tabs button').forEach((x) => x.setAttribute('aria-checked', String(x === b))); setList(b.dataset.t); phoneAuto = true; }));
+setList('stories');
+setInterval(() => { if (phoneAuto && !document.hidden) showPhone((phoneI + 1) % LIST.length); }, 3000);
 
 // ── Lightbox ────────────────────────────────────────────
 const lb = $('.lightbox');
@@ -321,7 +360,7 @@ if (fine) {
   const p = { x: innerWidth / 2, y: innerHeight / 2 }, r = { ...p };
   addEventListener('pointermove', (e) => {
     p.x = e.clientX; p.y = e.clientY;
-    const t = e.target.closest?.('[data-cursor], a, button, input, .tile, .step__img');
+    const t = e.target.closest?.('[data-cursor], a, button, input, .pilar__img, .contact__page');
     const lab = t?.dataset?.cursor;
     cur.classList.toggle('has-label', !!lab); cur.classList.toggle('is-hover', !!t && !lab);
     if (lab) label.textContent = lab;
@@ -408,24 +447,43 @@ function setupScroll() {
   $$('.h2').forEach((el) => gsap.fromTo(el, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
 
   // manifesto: as palavras acendem com a rolagem
-  gsap.fromTo('.manifesto__big .w', { opacity: 0.15 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.manifesto__big', start: 'top 80%', end: 'bottom 45%', scrub: true } });
-  gsap.fromTo('.manifesto__media', { clipPath: 'inset(12% 12% 12% 12% round 18px)', scale: 1.1 }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', scale: 1, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top 85%', end: 'center 55%', scrub: true } });
+  gsap.fromTo('.ficha__big .w', { opacity: 0.15 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: '.ficha__big', start: 'top 80%', end: 'bottom 45%', scrub: true } });
   $$('[data-count]').forEach((b) => { const o = { v: 0 }; gsap.to(o, { v: +b.dataset.count, duration: 1.6, ease: 'power2.out', onUpdate: () => (b.textContent = Math.round(o.v)), scrollTrigger: { trigger: b, start: 'top 90%' } }); });
 
   conceitoTimeline();
 
   gsap.fromTo('.pat__svg path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, stagger: { each: 0.002, from: 'random' }, ease: 'power2.out', scrollTrigger: { trigger: '.pat', start: 'top 80%' } });
-  gsap.fromTo('.pat__apps .tile', { y: 80, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.pat__apps', start: 'top 90%' } });
 
   // a tampa da caixa se abre e os macarons pulam
   gsap.fromTo('.mbox__lid', { rotateX: 0, opacity: 1 }, { rotateX: -110, opacity: 0, ease: 'power2.inOut', scrollTrigger: { trigger: '.palette', start: 'top 80%', end: 'top 50%', scrub: true } });
   gsap.fromTo('.macaron', { y: -40, scale: 0.6, opacity: 0 }, { y: 0, scale: 1, opacity: 1, stagger: 0.06, duration: 0.9, ease: 'back.out(2)', clearProps: 'transform', scrollTrigger: { trigger: '.palette', start: 'top 70%' } });
 
-  $$('.product').forEach((p) => {
-    gsap.fromTo($('.product__media', p), { clipPath: 'inset(14% 10% 14% 10% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', ease: 'none', scrollTrigger: { trigger: p, start: 'top 90%', end: 'center 60%', scrub: true } });
-    gsap.fromTo($('.product__media .img', p), { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.fromTo($$('.product__body > *', p), { y: 50, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 75%' } });
-  });
+  // pilares: entram em leque
+  gsap.fromTo('.pilar', { y: 120, opacity: 0, rotate: (i) => [-4, 0, 4][i] }, { y: 0, opacity: 1, rotate: 0, stagger: 0.14, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.pilares', start: 'top 80%' } });
+  $$('.pilar__img .img').forEach((m) => gsap.fromTo(m, { yPercent: -8, scale: 1.15 }, { yPercent: 8, scale: 1.15, ease: 'none', scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  gsap.fromTo('.ideia__quote p', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.ideia__quote', start: 'top 85%' } });
+  gsap.fromTo('.mark', { y: 60, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.marks', start: 'top 90%' } });
+
+  // artes planas: caem na mesa
+  ST.batch('.art', { start: 'top 92%', once: true, onEnter: (els) => gsap.fromTo(els, { y: 90, opacity: 0, rotate: () => gsap.utils.random(-6, 6) }, { y: 0, opacity: 1, rotate: 0, duration: 1.2, stagger: 0.07, ease: 'expo.out' }) });
+  // comparador: a linha passa sozinha uma vez
+  ST.create({ trigger: '.compare', start: 'top 70%', once: true, onEnter: () => { const o = { v: 85 }; gsap.to(o, { v: 50, duration: 1.6, ease: 'power3.inOut', keyframes: { v: [85, 15, 50] }, onUpdate: () => setCmp(o.v) }); } });
+  // carinho: passos e arte
+  gsap.fromTo('.carinho__steps li', { x: 60, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.15, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.carinho__steps', start: 'top 85%' } });
+  gsap.fromTo('.carinho__media .img', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.carinho', start: 'top bottom', end: 'center center', scrub: true } });
+
+  // folha de contato: rolagem vertical vira percurso horizontal
+  const track = $('.contact__track');
+  gsap.to(track, { x: () => -(track.scrollWidth - innerWidth + 40), ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 20%', end: () => `+=${track.scrollWidth - innerWidth}`, scrub: 1, pin: '.ensaio', invalidateOnRefresh: true, anticipatePin: 1 } });
+
+  // coleção: trilho com leve inclinação
+  gsap.fromTo('.rail__item', { y: 80, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.rail', start: 'top 85%' } });
+
+  // linha do tempo: fixa e percorre as datas
+  const tl = $('.tl__track');
+  gsap.to(tl, { x: () => -(tl.scrollWidth - $('.tl').clientWidth), ease: 'none', scrollTrigger: { trigger: '.processo', start: 'top top', end: () => `+=${tl.scrollWidth}`, scrub: 1, pin: '.processo__pin', invalidateOnRefresh: true, onUpdate: (s) => { $('.tl__line span').style.transform = `scaleX(${s.progress})`; $$('.tl__item').forEach((li, k, a) => li.classList.toggle('is-on', s.progress >= k / (a.length - 1) - 0.02)); } } });
+
+  gsap.fromTo('.entrega__list li', { y: 60, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.entrega__list', start: 'top 88%' } });
 
 
   gsap.fromTo('.carousel__ring-wrap', { rotateX: 28, scale: 0.7, opacity: 0 }, { rotateX: 0, scale: 1, opacity: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.carousel__stage', start: 'top 85%' } });
@@ -433,7 +491,6 @@ function setupScroll() {
 
   gsap.fromTo('.phone', { y: 120, rotate: -6, opacity: 0 }, { y: 0, rotate: 0, opacity: 1, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.digital__wrap', start: 'top 80%' } });
   gsap.fromTo('.feed__item', { y: 60, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.05, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.feed', start: 'top 85%' } });
-  gsap.fromTo('.step', { y: 80, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
 
   gsap.fromTo('.fim__logo .lg', { y: 16, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.fim', start: 'top 60%' } });
   gsap.fromTo('.cm-word', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4, stagger: 0.15, ease: 'expo.out', scrollTrigger: { trigger: '.credito__mark', start: 'top 85%' } });
@@ -445,3 +502,10 @@ function setupScroll() {
 setupScroll();
 const go = () => (document.fonts?.ready || Promise.resolve()).then(intro);
 if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+
+// imagens que mudam a altura do layout: recalcula as posições da rolagem quando carregam
+if (hasGsap) {
+  let t; const re = () => { clearTimeout(t); t = setTimeout(() => ST.refresh(), 250); };
+  $$('.arts img, .contact img, .marks img, .carinho__art img').forEach((im) => { if (!im.complete) im.addEventListener('load', re, { once: true }); });
+  document.fonts?.ready.then(re);
+}

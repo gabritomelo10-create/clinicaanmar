@@ -1,82 +1,85 @@
-// Conteúdo da campanha Noël Sucré (Tete Ateliê Sucré).
-// Só fotos reais do ensaio (pasta “03 — FOTOS DO ENSAIO” e fontes do Carrossel V48); nada gerado por IA.
+// Case Noël Sucré — como a BRITTO* GROUP desenvolveu a campanha de Natal da Tete Ateliê Sucré.
+// Fonte: pastas da campanha no Drive (controles, legendas, artes planas, ensaio). Só fotos reais do ensaio.
 
 export const driveImg = (id, w = 1600) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
 export const driveThumb = (id, w = 1600) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
 export const driveView = (id) => `https://drive.google.com/file/d/${id}/view`;
 
-const e = (n, name, spec, id) => ({ local: `assets/ensaio/ensaio-${String(n).padStart(2, '0')}.jpg`, name, spec, id });
-const s = (f, name, id) => ({ local: `assets/ensaio/slide-${f}.jpg`, name, spec: 'Carrossel da coleção · Instagram', id });
+const e = (n, name, spec = '') => ({ local: `assets/ensaio/ensaio-${String(n).padStart(2, '0')}.jpg`, name, spec });
+const c = (f, name, spec = '') => ({ local: `assets/case/${f}`, name, spec });
 
 export const MK = {
-  e01: e(1, 'Cesta de Natal', 'Caixa vermelha com macarons, café e mimos', '1sUPrMvgU9OvHs6oBbj8GnHeYL-A58Zhy'),
-  e02: e(2, 'Cesta de Natal', 'Caixa vermelha com macarons e caneca'),
-  e03: e(3, 'Para presentear a dois', 'Cesta de Natal aberta'),
-  e04: e(4, 'Torre de macarons', 'Árvores, laços e azevinhos em cinco andares'),
-  e05: e(5, 'Caixas com 6 macarons', 'Vermelha, verde e branca'),
-  e06: e(6, 'Caixa com visor e fita Noël Sucré', 'Fita dourada com o logotipo', '1RmDDJ2lyxLlrWvZAtCqkHWlsfQ-oI_Fl'),
-  e07: e(7, 'Guirlanda de macarons', 'Caixa redonda com fita vermelha Noël'),
-  e08: e(8, 'Mini árvore de macarons', 'Em caixa branca'),
-  e09: e(9, 'Macaron cake', 'Recheio de creme e frutas vermelhas'),
-  e10: e(10, 'Caixa com 4 macarons', 'Tag “Doces momentos fazem um Natal mais doce”'),
-  e11: e(11, 'Macarons avulsos', 'Árvore, laço e flor de Natal'),
-  e12: e(12, 'Caixa com 6 macarons', 'Azevinho, estrela e flor', '16U3rGko1-jcpPf9MhNmMHuLtlLWfb1q6'),
-  e13: e(13, 'Detalhe', 'Macaron com laço de açúcar e fita Noël', '1eV4V-Gkhm-qUuvYRvKqAHvlQ221sTwBp'),
-  e14: e(14, 'Café com macaron', 'Mesa posta de Natal', '1oZANRv6DtOK5If56va6sM0TBo62i3W66'),
-  e15: e(15, 'Luz de Natal', 'Macarons verdes, vermelhos e dourados', '1kzsNxuMlPJGogEkFMudmOwEbajoqnHkO'),
-  e16: e(16, 'A mini árvore', 'Abrindo o presente', '19btKy3QRTv2s1ZW5P3zfOVHP0YC33yV7'),
-  e17: e(17, 'A guirlanda', 'Pronta para a mesa', '1Ojk12wcWzSUVOx0OxtnVLTP6kb1ZNBdx'),
-  e18: e(18, 'Dividir o doce', 'Um macaron, um carinho', '1t_6hvb9yhtrtuhGa0mzoT9yQnnh3OVHK'),
-  e19: e(19, 'Olhos de Natal', 'Macarons de árvore e de flor', '1nmzkaYECmhxulcgOpulCxNOtC4cWwmNm'),
-  e20: e(20, 'Brindes natalinos', 'Macarons para presentear'),
-  e21: e(21, 'Macaron cake', 'A fatia', '1-p8fHMwlYgruJIvo4TJu678EiR9Ndex3'),
-  sCaixa4: s('caixa-4', 'Caixa com 4 Macarons', '1mBSfhM7cQorNxHJlZpnlIzqbqG5S-ZOX'),
-  sCaixa6: s('caixa-6', 'Caixas com 6 Macarons', '1N-6gi54graaIJXI9wqvgHd4B8guOzYwx'),
-  sAvulsos: s('avulsos', 'Macarons Avulsos', '1nr-BHA_xTGbSrwJT0CAOeki2I16sUmND'),
-  sMini: s('mini-arvore', 'Mini Árvore de Macarons', '1VVxFxZx_Vd4Bidjj-GyJrnbotEG5f9je'),
-  sGuirlanda: s('guirlanda', 'Guirlanda de Macarons', '1nCzDxtqkbEOyAAnCQ-6SH85yoPQ-2n24'),
-  sTorres: s('torres', 'Torres de Macarons', '13wZH7_VJeOWmF8olaRa6Qk-CxGCgBEMz'),
-  sCake: s('macaron-cake', 'Macaron Cake', '141fFQCgAe7-6gDCpWfm6Jrbo7OZZQw3u'),
-  sBrindes: s('brindes-natalinos', 'Brindes Natalinos', '18T9tZ6J8TeFzir4sTsc2JsHZ1DK5hmp5'),
-  sCesta1: s('cesta-natal-1', 'Cesta de Natal #1', '1XNJ-0gHI_qak7iFjjxnDVptoJ99Ov7L4'),
-  sCesta2: s('cesta-natal-2', 'Cesta de Natal #2', '1CJ0lCKAVMUv-Q_rFCIKu6zBsK8bT9TW4'),
+  e01: e(1, 'Cesta de Natal'), e02: e(2, 'Cesta de Natal'), e03: e(3, 'Cesta de Natal, a dois'),
+  e04: e(4, 'Torres de macarons'), e05: e(5, 'Caixas com 6 macarons'), e06: e(6, 'Fita Noël Sucré'),
+  e07: e(7, 'Guirlanda de macarons'), e08: e(8, 'Mini árvore de macarons'), e09: e(9, 'Macaron cake'),
+  e10: e(10, 'Caixa com 4 macarons'), e11: e(11, 'Macarons avulsos'), e12: e(12, 'Caixa com 6 macarons'),
+  e13: e(13, 'Detalhe: laço de açúcar e fita Noël'), e14: e(14, 'Café com macaron'), e15: e(15, 'Luz de Natal'),
+  e16: e(16, 'A mini árvore'), e17: e(17, 'A guirlanda'), e18: e(18, 'Dividir o doce'),
+  e19: e(19, 'Olhos de Natal'), e20: e(20, 'Brindes natalinos'), e21: e(21, 'Macaron cake, a fatia'),
 };
 
-// A coleção, na ordem do Carrossel V48. Frases do catálogo quando existem.
+// Desdobramentos gráficos: artes planas em vetor (versão CORES, revisão de 27/10).
+export const ART = [
+  { f: 'art-caixa-visor.jpg', name: 'Caixa retangular com visor', size: '360 × 80 × 60 mm', cat: 'emb' },
+  { f: 'art-caixa-quadrada.jpg', name: 'Caixa quadrada com tampa', size: '200 × 200 × 50 mm', cat: 'emb' },
+  { f: 'art-caixa-redonda-guirlanda.jpg', name: 'Caixa redonda da guirlanda', size: 'Ø 280 × 60 mm', cat: 'emb' },
+  { f: 'art-embalagem-arvore.jpg', name: 'Embalagem da árvore', size: '240 × 240 × 420 mm', cat: 'emb' },
+  { f: 'art-embalagem-macaron-cake.jpg', name: 'Embalagem do macaron cake', size: '260 × 260 × 140 mm', cat: 'emb' },
+  { f: 'art-caixa-livro-corporativa.jpg', name: 'Caixa-livro corporativa', size: '280 × 220 × 50 mm', cat: 'emb' },
+  { f: 'art-advento.jpg', name: 'Advento Sucré', size: '24 portas de 80 × 80 mm', cat: 'emb' },
+  { f: 'art-sacola-creme.jpg', name: 'Sacola creme', size: 'Frente 300 × 300 mm', cat: 'emb' },
+  { f: 'art-tag-individual.jpg', name: 'Tag da embalagem individual', size: '40 × 60 mm · 16 por A4', cat: 'pap' },
+  { f: 'art-vale-presente.jpg', name: 'Vale-presente', size: '100 × 70 mm · 4 por A4', cat: 'pap' },
+  { f: 'art-envelope-vale-presente.jpg', name: 'Envelope do vale-presente', size: '110 × 80 mm', cat: 'pap' },
+  { f: 'art-adesivo-lacre.png', name: 'Adesivo de lacre', size: 'Ø 40 mm · 24 por A4', cat: 'pap' },
+  { f: 'art-fita-personalizada.jpg', name: 'Fita personalizada', size: '25 mm · repetição de 64 mm', cat: 'pap' },
+].map((a) => ({ ...a, local: `assets/case/${a.f}`, spec: a.size }));
+
+// Stories: fotos originais do ensaio, só com ajuste de luz.
+export const STORIES = [17, 18, 19, 20, 21, 22, 23, 24, 25, 26].map((n) => c(`story-${n}.jpg`, `Story ${n - 16}`, 'Stories oficiais · fotos do ensaio'));
+export const FEED = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => c(`feed-0${n}.jpg`, `Carrossel · card ${n}`, 'Feed oficial · fotos do ensaio'));
+export const CONTATO = [1, 2, 3, 4, 5, 6, 7].map((n) => c(`contato-0${n}.jpg`, `Folha de contato ${n}/7`, '193 fotos · ensaio de 18/11'));
+
+// Galeria giratória: as fotos selecionadas.
+export const GALLERY = ['e01', 'e16', 'e17', 'e18', 'e19', 'e21', 'e13', 'e14', 'e15', 'e06', 'e12', 'e03'];
+
+// A coleção fotografada.
 export const PRODUCTS = [
-  { name: 'Caixa com 4 macarons', mk: 'e10', tagline: 'Doces momentos fazem um Natal mais doce.', text: 'Caixa branca com quatro macarons decorados, fechada com a fita Noël Sucré.', tags: ['4 macarons', 'Tag natalina'] },
-  { name: 'Caixas com 6 macarons', mk: 'e05', tagline: 'Para quem adoça a sua vida.', text: 'Macarons redondos com decorações de Natal, em caixas para presentear. Composição e sabores alinhados com o ateliê.', tags: ['Vermelha', 'Verde', 'Branca'] },
-  { name: 'Macarons avulsos', mk: 'e11', tagline: 'Pequenos gestos. Grandes sorrisos.', text: 'Um macaron, um carinho. Árvore, laço e flor de Natal em cada um.', tags: ['Lembrancinhas'] },
-  { name: 'Mini árvore de macarons', mk: 'e08', tagline: 'Um Natal doce em cada detalhe.', text: 'Macarons em formato de árvore, com decorações natalinas. Para presentear e celebrar à mesa.', tags: ['Caixa branca'] },
-  { name: 'Guirlanda de macarons', mk: 'e07', tagline: 'Para reunir, celebrar e compartilhar.', text: 'Macarons em uma composição circular para o centro da mesa. Um convite a dividir o doce e prolongar o encontro.', tags: ['Centro de mesa', 'Caixa redonda'] },
-  { name: 'Torres de macarons', mk: 'e04', tagline: 'Para o centro da festa.', text: 'Macarons empilhados em torre, com árvores, laços e azevinhos de açúcar.', tags: ['Vários andares'] },
-  { name: 'Macaron cake', mk: 'e09', tagline: 'O encontro merece um doce à altura.', text: 'O macaron em uma versão para compartilhar. Para a hora em que a sobremesa chega e a conversa continua.', tags: ['Para compartilhar'] },
-  { name: 'Brindes natalinos', mk: 'e20', tagline: 'Reconheça quem fez parte do seu ano.', text: 'Para colaboradores, clientes e parceiros. Formatos sob consulta.', tags: ['Corporativo'] },
-  { name: 'Cestas de Natal', mk: 'e03', tagline: 'Presentes com afeto.', text: 'Caixa vermelha com macarons e mimos para a ceia. Duas versões: Cesta de Natal #1 e #2.', tags: ['#1', '#2'] },
+  { name: 'Caixa com 4', mk: 'e10' }, { name: 'Caixas com 6', mk: 'e05' }, { name: 'Avulsos', mk: 'e11' },
+  { name: 'Mini árvore', mk: 'e08' }, { name: 'Guirlanda', mk: 'e07' }, { name: 'Torres', mk: 'e04' },
+  { name: 'Macaron cake', mk: 'e09' }, { name: 'Brindes natalinos', mk: 'e20' }, { name: 'Cestas de Natal', mk: 'e02' },
 ];
 
-// Galeria giratória: o ensaio.
-export const GALLERY = ['e01', 'e16', 'e17', 'e18', 'e19', 'e21', 'e13', 'e14', 'e15', 'e06', 'e12', 'e02'];
-
-// Celular: o carrossel publicado (slides feitos com as fotos do ensaio).
-export const DIGITAL = ['sCaixa4', 'sCaixa6', 'sAvulsos', 'sMini', 'sGuirlanda', 'sTorres', 'sCake', 'sBrindes', 'sCesta1', 'sCesta2'];
-
-// Catálogo, páginas 11 e 12.
-export const STEPS = [
-  { name: 'Pré-venda exclusiva', mk: 'e12', text: 'No grupo, você pode reservar seus macarons natalinos um dia antes da abertura geral.' },
-  { name: 'Escolha o seu presente', mk: 'e14', text: 'Conte qual formato combina, informe a quantidade e a data. O ateliê confirma composição, sabores e disponibilidade.' },
-  { name: 'Presenteie com afeto', mk: 'e02', text: 'Valores, pagamento, retirada ou entrega são confirmados no atendimento.' },
-  { name: 'Um carinho de volta', mk: 'e18', text: 'Recebeu um presente especial? Escaneie, agradeça e surpreenda quem presenteou você.' },
+// Linha do tempo (datas de criação das pastas e arquivos da campanha, 2026).
+export const TIMELINE = [
+  { d: '13 out', t: 'Início', p: 'Abertura do projeto e apresentação da campanha de Natal para o ateliê.' },
+  { d: '23–24 out', t: 'Conceito e desdobramentos', p: '32 peças propostas; 26 aprovadas para desdobrar em embalagens, papelaria e digital.' },
+  { d: '24 out', t: 'Catálogo e controles', p: 'Primeiro catálogo de 12 páginas, índice e inventário de todos os arquivos.' },
+  { d: '27 out', t: 'Revisão de cores', p: '13 famílias de artes planas em vetor, em versão CORES e PRETO NO BRANCO para a gráfica.' },
+  { d: '18 nov', t: 'Ensaio fotográfico', p: '193 fotos com a família, os produtos e as embalagens da coleção.' },
+  { d: '22 nov', t: 'Seleção e tratamento', p: 'Folha de contato, tratamento de cor (LUT “Natal Feed Intenso”) e catálogo com fotos oficiais.' },
+  { d: '24–25 nov', t: 'Carrosséis', p: '13 versões de carrossel (V46 a V58) até a aprovação: fotos originais, sem cenário artificial.' },
+  { d: '26 nov', t: 'Stories', p: '26 stories montados a partir das fotos do ensaio.' },
+  { d: '28 nov', t: 'Entrega oficial', p: '119 arquivos: feed, carrosséis, stories, catálogo, legendas e as 11 fotos selecionadas.' },
 ];
 
-// Paleta tirada das fotos do ensaio e do vetor oficial (ouro).
+export const NUMBERS = [
+  { n: 32, l: 'peças propostas' },
+  { n: 26, l: 'aprovadas para desdobrar' },
+  { n: 13, l: 'famílias gráficas' },
+  { n: 193, l: 'fotos no ensaio' },
+  { n: 13, l: 'versões de carrossel' },
+  { n: 119, l: 'arquivos na entrega final' },
+];
+
+// Paleta (amostrada das artes planas e das fotos).
 export const PALETTE = [
-  { name: 'Ouro Noël', hex: '#CE9C3F', deco: '#FFF3D6', icon: 'estrela', text: 'O dourado do logotipo e da fita Noël Sucré.' },
-  { name: 'Vermelho Natal', hex: '#C8102E', deco: '#F8E3A6', icon: 'floco', text: 'O vermelho das caixas, das fitas e dos macarons de árvore.' },
-  { name: 'Vinho', hex: '#7A1B24', deco: '#F8E3A6', icon: 'guirlanda', text: 'Títulos e detalhes; a cor das roupas do ensaio.' },
-  { name: 'Veludo', hex: '#4A0710', deco: '#E2BD6A', icon: 'estrela', text: 'O fundo profundo da campanha.' },
-  { name: 'Pistache', hex: '#8DB84A', deco: '#C8102E', icon: 'guirlanda', text: 'O verde claro dos macarons da guirlanda e da mini árvore.' },
-  { name: 'Esmeralda', hex: '#0F6B3A', deco: '#F8E3A6', icon: 'floco', text: 'O verde do vestido e das caixas verdes.' },
-  { name: 'Creme', hex: '#F3E3CC', deco: '#C8102E', icon: 'bala', text: 'Os macarons de baunilha, as caixas brancas e o fundo das peças.' },
-  { name: 'Neve', hex: '#F4F4F1', deco: '#0F6B3A', icon: 'floco', text: 'A árvore nevada que acompanha todo o ensaio.' },
+  { name: 'Ouro do logo', hex: '#CFA154', deco: '#FFF3D6', icon: 'estrela', text: 'O dourado do logotipo, da fita e do lacre.' },
+  { name: 'Ouro do padrão', hex: '#AC7C2B', deco: '#FFF3D6', icon: 'floco', text: 'Os losangos do padrão gráfico nas caixas.' },
+  { name: 'Vermelho Noël', hex: '#B21827', deco: '#F8E3A6', icon: 'guirlanda', text: 'Advento, tag e as caixas vermelhas.' },
+  { name: 'Creme', hex: '#FEF7EA', deco: '#B21827', icon: 'bala', text: 'O fundo das embalagens, do vale e do catálogo.' },
+  { name: 'Vinho', hex: '#7A1B24', deco: '#F8E3A6', icon: 'estrela', text: 'Títulos e fundos profundos.' },
+  { name: 'Pinheiro', hex: '#1F3A2A', deco: '#CFA154', icon: 'floco', text: 'O verde escuro do rodapé dos carrosséis e stories.' },
+  { name: 'Pistache', hex: '#8DB84A', deco: '#B21827', icon: 'guirlanda', text: 'O verde dos macarons da guirlanda e da árvore.' },
+  { name: 'Preto K100', hex: '#1A1A1A', deco: '#F4F4F1', icon: 'bala', text: 'A versão preto no branco, para impressão econômica.' },
 ];

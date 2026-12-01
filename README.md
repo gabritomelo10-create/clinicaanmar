@@ -63,7 +63,7 @@ Endereço com o GitHub Pages ativado: `https://gabritomelo10-create.github.io/cl
 
 ---
 
-## Noël Sucré — campanha de Natal da Tete Ateliê Sucré (`/noel/`)
+## Case Noël Sucré — como a BRITTO* desenvolveu a campanha de Natal da Tete Ateliê Sucré (`/noel/`)
 
 Página da campanha **Noël Sucré** (“Celebre o que torna a vida mais doce.”), feita a partir da pasta TETE ATELIÊ SUCRÉ no Drive: **só fotos reais do ensaio** (nenhuma imagem de IA), padrão gráfico oficial, logotipo vetorial (fita) e texto do catálogo.
 
