@@ -32,7 +32,7 @@
       <a href="#padrao">Padrão</a>
       <a href="#cores">Cores</a>
       <a href="#colecao">Coleção</a>
-      <a href="#embalagens">Embalagens</a>
+      <a href="#ensaio">Ensaio</a>
       <a href="#digital">Digital</a>
     </nav>
     <button class="nav__menu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
@@ -46,6 +46,12 @@
         <div class="hero__light"></div>
         <svg class="hero__pattern"></svg>
         <canvas class="hero__fx"></canvas>
+      </div>
+      <div class="hero__photos" aria-hidden="true">
+        <figure class="hp hp--l" data-mk="e16" data-depth="1.2"></figure>
+        <figure class="hp hp--r" data-mk="e19" data-depth="1"></figure>
+        <figure class="hp hp--s" data-mk="e21" data-depth="1.8"></figure>
+        <figure class="hp hp--t" data-mk="e04" data-depth="1.5"></figure>
       </div>
       <div class="hero__content">
         <p class="hero__kicker reveal">Tete Ateliê Sucré apresenta</p>
@@ -62,14 +68,14 @@
 
     <!-- Manifesto -->
     <section class="manifesto">
-      <div class="manifesto__media" data-mk="postLancamento"></div>
+      <div class="manifesto__media" data-mk="e01"></div>
       <div class="manifesto__text">
         <p class="eyebrow">A campanha</p>
         <p class="manifesto__big" data-words><em>Muitas formas de dizer carinho.</em> Para quem torna os dias mais doces — macarons natalinos e presentes com afeto.</p>
         <ul class="facts">
-          <li><b data-count="26">26</b><span>peças com arte final</span></li>
+          <li><b data-count="193">193</b><span>fotos no ensaio</span></li>
+          <li><b data-count="11">11</b><span>produtos na coleção</span></li>
           <li><b data-count="12">12</b><span>páginas de catálogo</span></li>
-          <li><b data-count="24">24</b><span>gavetas no Advento</span></li>
         </ul>
       </div>
     </section>
@@ -109,13 +115,13 @@
             <button role="radio" aria-checked="false" data-bg="veludo">Veludo</button>
             <button role="radio" aria-checked="false" data-bg="pinheiro">Pinheiro</button>
           </div>
-          <span class="pat__note">Aplicado em caixas, fita, lacre, vale-presente e posts</span>
+          <span class="pat__note">Na fita, nas caixas e nos detalhes da coleção</span>
         </div>
       </div>
       <div class="pat__apps">
-        <figure class="tile" data-mk="fita"><figcaption>Fita personalizada</figcaption></figure>
-        <figure class="tile" data-mk="lacre"><figcaption>Adesivo de lacre</figcaption></figure>
-        <figure class="tile" data-mk="vale"><figcaption>Vale-presente</figcaption></figure>
+        <figure class="tile" data-mk="e06"><figcaption>Fita Noël Sucré</figcaption></figure>
+        <figure class="tile" data-mk="e10"><figcaption>Tag da caixa com 4</figcaption></figure>
+        <figure class="tile" data-mk="e13"><figcaption>Fita vermelha Noël</figcaption></figure>
       </div>
     </section>
 
@@ -175,24 +181,13 @@
       <div class="products"></div>
     </section>
 
-    <!-- Advento interativo -->
-    <section class="advento">
-      <div class="advento__media" data-mk="advento"></div>
-      <div class="advento__body">
-        <p class="eyebrow">Advento Sucré · catálogo p. 08</p>
-        <h2 class="h2">A espera também<br><em>pode ser doce.</em></h2>
-        <p class="lead">Uma árvore com 24 gavetas numeradas para transformar a espera em descobertas. Abra as gavetas abaixo.</p>
-        <div class="doors"></div>
-      </div>
-    </section>
-
-    <!-- 06 · Embalagens (galeria giratória) -->
-    <section class="carousel" id="embalagens">
+    <!-- 06 · Ensaio (galeria giratória) -->
+    <section class="carousel" id="ensaio">
       <div class="head head--row">
-        <div><p class="eyebrow">06 · Embalagens e gráfica</p><h2 class="h2">Presentes que<br><em>giram</em> de mão em mão.</h2></div>
-        <p class="lead">Arraste para girar · clique para ampliar</p>
+        <div><p class="eyebrow">06 · Ensaio</p><h2 class="h2">Natal de verdade,<br><em>em cada clique.</em></h2></div>
+        <p class="lead">Fotos do ensaio oficial · arraste para girar · clique para ampliar</p>
       </div>
-      <div class="carousel__stage" data-cursor="Arraste" tabindex="0" aria-label="Galeria de embalagens; use as setas do teclado">
+      <div class="carousel__stage" data-cursor="Arraste" tabindex="0" aria-label="Galeria do ensaio; use as setas do teclado">
         <div class="carousel__glow" aria-hidden="true"></div>
         <div class="carousel__ring-wrap"><div class="carousel__ring"></div></div>
         <div class="carousel__floor" aria-hidden="true"></div>
@@ -206,7 +201,7 @@
 
     <!-- Frase -->
     <section class="quote">
-      <div class="quote__media" data-mk="capaCatalogo"></div>
+      <div class="quote__media" data-mk="e15"></div>
       <div class="quote__shade"></div>
       <blockquote class="quote__text">
         <p data-split>Todo carinho merece<br>ser lembrado.</p>
@@ -216,8 +211,8 @@
     <!-- 07 · Digital -->
     <section class="digital" id="digital">
       <div class="head head--row">
-        <div><p class="eyebrow">07 · Redes sociais e digital</p><h2 class="h2">A campanha<br><em>no celular.</em></h2></div>
-        <p class="lead">Feed, stories, WhatsApp e destaques. Toque nos posts para trocar a tela.</p>
+        <div><p class="eyebrow">07 · Redes sociais</p><h2 class="h2">A coleção<br><em>no celular.</em></h2></div>
+        <p class="lead">O carrossel da coleção, montado com as fotos do ensaio: “Encomende pelo link na bio”. Toque nos cards para trocar a tela.</p>
       </div>
       <div class="digital__wrap">
         <div class="phone">
@@ -239,7 +234,7 @@
 
     <!-- Fim -->
     <section class="fim">
-      <div class="fim__media" data-mk="postCaixas"></div>
+      <div class="fim__media" data-mk="e09"></div>
       <div class="fim__shade"></div>
       <div class="fim__content">
         <div class="fim__logo" data-logo="fim"></div>
@@ -258,8 +253,8 @@
       <ul class="credito__list">
         <li><b>Conceito</b><span>Noël Sucré</span></li>
         <li><b>Identidade</b><span>Logo, padrão e paleta</span></li>
-        <li><b>Embalagens</b><span>Caixas, fita, lacre e vale</span></li>
-        <li><b>Digital</b><span>Posts, stories e catálogo</span></li>
+        <li><b>Coleção</b><span>Catálogo e carrossel</span></li>
+        <li><b>Digital</b><span>Carrossel, stories e catálogo</span></li>
       </ul>
     </section>
   </main>

@@ -1,5 +1,5 @@
 import { logoHTML, bauble, PIVOT } from './logo.js';
-import { MK, PRODUCTS, PACKS, DIGITAL, STEPS, PALETTE, driveImg, driveThumb, driveView } from './data.js';
+import { MK, PRODUCTS, GALLERY, DIGITAL, STEPS, PALETTE, driveImg, driveThumb, driveView } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -139,6 +139,13 @@ const heroPend = pendulum($('.hero__logo'));
 let lastX = null;
 hero.addEventListener('pointermove', (e) => { if (lastX !== null) heroPend?.push((e.clientX - lastX) * 0.012); lastX = e.clientX; });
 $('.hero__logo').addEventListener('click', () => heroPend?.push(5));
+// fotos do ensaio flutuando em profundidade
+const hps = $$('.hp');
+hero.addEventListener('pointermove', (e) => {
+  const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+  hps.forEach((f) => { const d = +f.dataset.depth; f.style.translate = `${(-x * 34 * d).toFixed(1)}px ${(-y * 26 * d).toFixed(1)}px`; });
+});
+hps.forEach((f) => f.addEventListener('click', () => openLightbox([MK[f.dataset.mk]], 0)));
 const fimPend = pendulum($('.fim__logo'));
 const navPend = pendulum($('.nav__logo'));
 
@@ -156,16 +163,6 @@ $('.products').innerHTML = PRODUCTS.map((p, i) => `
   </article>`).join('');
 const PR_IMGS = PRODUCTS.map((p) => MK[p.mk]);
 $$('.product__media').forEach((el, i) => { el.appendChild(makeImg(PR_IMGS[i])); el.addEventListener('click', () => openLightbox(PR_IMGS, i)); });
-
-// ── Advento: 24 portinhas ───────────────────────────────
-const doorsEl = $('.doors');
-const DOOR_C = ['#A3161F', '#FBF3E4', '#34532F', '#E2BD6A'];
-doorsEl.innerHTML = Array.from({ length: 24 }, (_, i) => `<button class="door" style="--d:${DOOR_C[i % 4]}" aria-label="Abrir portinha ${i + 1}"><span class="door__leaf">${i + 1}</span></button>`).join('');
-let opened = 0;
-$$('.door', doorsEl).forEach((d) => d.addEventListener('click', () => {
-  const on = d.classList.toggle('is-open'); opened += on ? 1 : -1;
-  if (opened === 24) toast('Feliz Natal! Todas as portinhas abertas.');
-}));
 
 // ── Cores: caixa de macarons ────────────────────────────
 const DECO = {
@@ -251,7 +248,7 @@ lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.
 addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') stepLb(1); if (e.key === 'ArrowLeft') stepLb(-1); });
 
 // ── Galeria giratória de embalagens ─────────────────────
-const PK = PACKS.map((k) => MK[k]);
+const PK = GALLERY.map((k) => MK[k]);
 const carousel = (() => {
   const stage = $('.carousel__stage'), ring = $('.carousel__ring');
   const capH = $('.carousel__caption h3'), capP = $('.carousel__caption p');
@@ -347,6 +344,7 @@ function intro() {
     .fromTo($$('.hero__logo .lg'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.08, ease: 'expo.out', onComplete: () => heroPend?.push(4) }, 2.5)
     .fromTo('.hero__logo .logo__sub', { y: 5, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out' }, 2.8)
     .fromTo('.hero__tag .split-char', { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.018, ease: 'expo.out' }, 3)
+    .fromTo('.hp', { opacity: 0, y: 80, rotate: (i) => [-14, 12, 18, -16][i] }, { opacity: 1, y: 0, rotate: (i) => [-6, 5, 8, -7][i], duration: 1.6, stagger: 0.12, ease: 'expo.out' }, 2.6)
     .to('.reveal', { opacity: 1, duration: 1 }, 3.3)
     .fromTo('.nav', { yPercent: -100 }, { yPercent: 0, duration: 1, ease: 'expo.out' }, 3.3);
 }
@@ -429,9 +427,6 @@ function setupScroll() {
     gsap.fromTo($$('.product__body > *', p), { y: 50, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 75%' } });
   });
 
-  // advento: algumas portinhas se abrem sozinhas ao chegar
-  ST.create({ trigger: '.doors', start: 'top 75%', once: true, onEnter: () => [5, 12, 19, 23].forEach((n, k) => setTimeout(() => { const d = $$('.door')[n]; if (!d.classList.contains('is-open')) d.click(); }, 300 + k * 260)) });
-  gsap.fromTo('.door', { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: { each: 0.025, from: 'random' }, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.doors', start: 'top 90%' } });
 
   gsap.fromTo('.carousel__ring-wrap', { rotateX: 28, scale: 0.7, opacity: 0 }, { rotateX: 0, scale: 1, opacity: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.carousel__stage', start: 'top 85%' } });
   ST.create({ trigger: '.carousel', start: 'top bottom', end: 'bottom top', scrub: true, onUpdate: (s) => carousel.setScroll(s.progress * 120) });
