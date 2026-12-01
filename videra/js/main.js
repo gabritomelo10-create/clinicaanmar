@@ -63,8 +63,8 @@ function patternGrid(svg, { cols, rows, cell, order = (r, c) => ORDER[(r + c) % 
   let html = '';
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     const k = order(r, c);
-    html += `<g class="c" data-k="${k}" transform="translate(${c * cell} ${r * cell})"><rect width="${cell}" height="${cell}" stroke-dasharray="420"/>` +
-      `<g class="s" style="transform-origin:${cell / 2}px ${cell / 2}px"><g transform="scale(${cell / 100})"><path d="${SHAPES[k]}" vector-effect="non-scaling-stroke" stroke-dasharray="420"/></g></g></g>`;
+    html += `<g class="c" data-k="${k}" transform="translate(${c * cell} ${r * cell})"><rect width="${cell}" height="${cell}" pathLength="1" stroke-dasharray="1"/>` +
+      `<g class="s" style="transform-origin:${cell / 2}px ${cell / 2}px"><g transform="scale(${cell / 100})"><path d="${SHAPES[k]}" pathLength="1" stroke-dasharray="1"/></g></g></g>`;
   }
   svg.innerHTML = html;
   return { cells: $$('.c', svg), cols, rows, cell };
@@ -309,7 +309,7 @@ function intro() {
     .fromTo($$('.loader .shard'), { x: -260 }, { x: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out' }, 0.5)
     .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut', onComplete: () => loader.remove() }, 1.6)
     .fromTo('.hero__grad', { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 2.2, ease: 'expo.out' }, 1.7)
-    .fromTo('.hero__pattern rect, .hero__pattern path', { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 2.4, stagger: { each: 0.004, from: 'center' }, ease: 'power2.out' }, 1.9)
+    .fromTo('.hero__pattern rect, .hero__pattern path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.4, stagger: { each: 0.004, from: 'center' }, ease: 'power2.out' }, 1.9)
     .fromTo($$('.hero__logo .l'), { yPercent: 80, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.07, ease: 'expo.out' }, 2.1)
     .fromTo($$('.hero__logo .shard'), { x: -300 }, { x: 0, duration: 1, stagger: 0.08, ease: 'expo.out' }, 2.5)
     .fromTo('.hero__tag .split-char', { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.02, ease: 'expo.out' }, 2.6)
@@ -398,11 +398,11 @@ function setupScroll() {
 
   gsap.fromTo('.logo-stage', { clipPath: 'inset(10% 10% 10% 10% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.logo-stage', start: 'top 85%' } });
   $$('.value__shape path').forEach((p) => {
-    const len = p.getTotalLength();
-    gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', scrollTrigger: { trigger: p, start: 'top 88%' } });
+    p.setAttribute('pathLength', '1');
+    gsap.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', scrollTrigger: { trigger: p, start: 'top 88%' } });
   });
   gsap.fromTo('.value', { y: 80, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.values', start: 'top 85%' } });
-  gsap.fromTo('.lab__grid rect, .lab__grid path', { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 1.8, stagger: { each: 0.008, from: 'random' }, ease: 'power2.out', scrollTrigger: { trigger: '.lab__grid', start: 'top 85%' } });
+  gsap.fromTo('.lab__grid rect, .lab__grid path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, stagger: { each: 0.008, from: 'random' }, ease: 'power2.out', scrollTrigger: { trigger: '.lab__grid', start: 'top 85%' } });
   gsap.fromTo('.glyphs span', { opacity: 0, y: 30 }, { opacity: 1, y: 0, stagger: { each: 0.02, from: 'random' }, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.glyphs', start: 'top 90%' } });
   gsap.fromTo('.mixer__knob', { left: '0%' }, { left: '50%', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.mixer', start: 'top 90%' } });
   gsap.fromTo('.stripe', { y: 50, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.05, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.stripes', start: 'top 90%' } });

@@ -267,7 +267,7 @@ section { position: relative; }
 .value:hover::before { opacity: .16; }
 .value > * { position: relative; }
 .value__shape { width: min(150px, 52%); height: auto; aspect-ratio: 1; display: block; margin-bottom: 26px; overflow: visible; }
-.value__shape path { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.value__shape path { fill: none; stroke-width: 2; }
 .value__n { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--orange); }
 .value h3 { margin: 8px 0 10px; font: 800 clamp(30px, 3.2vw, 52px)/.95 var(--font); font-stretch: 78%; text-transform: uppercase; }
 .value p { margin: 0; opacity: .85; }
