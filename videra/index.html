@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VÍDERA · Brandbook</title>
+  <meta name="description" content="Brandbook interativo da VÍDERA Publicidade — extrair o melhor de cada marca.">
+  <meta name="theme-color" content="#161514">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-branca-principal.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body class="is-loading">
+
+  <!-- Loader: visor de câmera -->
+  <div class="loader" aria-hidden="true">
+    <div class="vf"><i></i><i></i><i></i><i></i></div>
+    <div class="loader__logo" data-logo="loader"></div>
+    <div class="loader__rec"><span class="dot"></span>REC <span class="tc">00:00:00:00</span></div>
+    <p class="loader__tag">Ser visto · Ser notado · Ser percebido</p>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spot" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em></em></span></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="nav">
+    <a href="#topo" class="nav__logo" aria-label="VÍDERA — início" data-logo="nav"></a>
+    <nav class="nav__links" aria-label="Seções">
+      <a href="#videre">Origem</a>
+      <a href="#fundadoras">Fundadoras</a>
+      <a href="#pilares">Pilares</a>
+      <a href="#identidade">Identidade</a>
+      <a href="#showroom">3D</a>
+      <a href="#aplicacoes">Aplicações</a>
+    </nav>
+    <button class="nav__menu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="topo">
+
+    <!-- HERO ─────────────────────────────── -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"><span class="blob blob--o"></span><span class="blob blob--p"></span><span class="blob blob--v"></span></div>
+      <canvas class="hero__canvas" aria-label="Logo VÍDERA em 3D — arraste para girar"></canvas>
+      <div class="vf vf--hero" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hero__hud" aria-hidden="true">
+        <span><span class="dot"></span>REC</span>
+        <span class="hud-tc">00:00:00:00</span>
+        <span>ƒ/1.8 · ISO 400 · 24 fps</span>
+      </div>
+      <div class="hero__copy">
+        <p class="eyebrow reveal">Brandbook interativo · Vídera Publicidade</p>
+        <h1 class="hero__title" data-split>Extrair o melhor<br>de cada <em>marca.</em></h1>
+        <a href="#credito" class="credit-box reveal" aria-label="Desenvolvido pela BRITTO* GROUP — ver créditos">
+          <span class="credit-box__label">Desenvolvido por</span>
+          <span class="bg-mark">BRITTO<span class="bg-ast" aria-hidden="true">*</span> GROUP</span>
+          <span class="credit-box__arrow" aria-hidden="true">↘</span>
+        </a>
+      </div>
+      <div class="hero__hint" aria-hidden="true"><span>Arraste a logo</span><span class="hero__scroll"><i></i>Role</span></div>
+    </section>
+
+    <!-- VIDERE ───────────────────────────── -->
+    <section class="videre" id="videre">
+      <div class="videre__pin">
+        <p class="eyebrow">01 · Origem do nome</p>
+        <h2 class="videre__word">VIDERE <small>(latim)</small></h2>
+        <ul class="focus-words">
+          <li data-f="0">Ser visto</li>
+          <li data-f="1">Ser notado</li>
+          <li data-f="2">Ser percebido</li>
+        </ul>
+        <div class="lens" aria-hidden="true">
+          <span class="lens__ring"></span>
+          <span class="lens__f">ƒ/<b>16</b></span>
+          <span class="lens__label">foco</span>
+        </div>
+        <p class="videre__text">Em um mundo com bilhões de pessoas em suas próprias rotinas, ser percebido é <em>algo mais.</em></p>
+      </div>
+    </section>
+
+    <!-- MANIFESTO ────────────────────────── -->
+    <section class="manifesto">
+      <p class="eyebrow">Manifesto</p>
+      <p class="manifesto__text" data-words>Ser visto é aquele momento mágico em que a vida revela: há algo mais para ser vivido além de apenas existir. Notar e ser notado. Perceber e ser percebido. Quando alguém te enxerga de verdade, você se sente vivo, útil, único.</p>
+      <div class="perceive">
+        <p class="perceive__lead">A VÍDERA representa o momento mágico em que alguém percebe</p>
+        <ul>
+          <li><span>sua</span> singularidade</li>
+          <li><span>sua</span> identidade</li>
+          <li><span>seu</span> valor</li>
+          <li><span>sua</span> existência</li>
+        </ul>
+        <p class="perceive__end">Mas não como status. <em>Como conexão.</em></p>
+      </div>
+    </section>
+
+    <!-- VIDERE → VÍDERA → VIDA ──────────── -->
+    <section class="morph">
+      <div class="morph__pin">
+        <div class="morph__stage">
+          <p class="morph__word" aria-live="off"><span class="mw">VIDERE</span></p>
+          <ol class="morph__steps" aria-hidden="true"><li>Videre</li><li>Vídera</li><li>Vida</li></ol>
+        </div>
+        <p class="morph__cap">A marca nasce do amor à vida e ao significado de viver com <b>energia</b>, <b>profundidade</b> e <b>memórias</b>.</p>
+      </div>
+    </section>
+
+    <!-- MARCA QUE AMA A VIDA ─────────────── -->
+    <section class="ama">
+      <p class="ama__big" data-split>A VÍDERA não é uma empresa de comunicação.<br><em>É uma marca que ama a vida.</em></p>
+      <div class="ama__three"><span>Energia.</span><span>Profundidade.</span><span>Memórias.</span></div>
+      <p class="ama__q">Elementos que criam uma vida que <b>marca</b>. Não é esse o cerne da palavra <em>marca</em>?</p>
+    </section>
+
+    <!-- FUNDADORAS ───────────────────────── -->
+    <section class="fundadoras" id="fundadoras">
+      <div class="fund__pin">
+        <p class="eyebrow">02 · Trocadilho fundador</p>
+        <div class="fund__stage">
+          <div class="fname fname--v" aria-hidden="true"><b>VÍ</b><i>t</i><i>o</i><i>r</i><i>i</i><i>a</i></div>
+          <div class="fname fname--r" aria-hidden="true"><b>RA</b><i>q</i><i>u</i><i>e</i><i>l</i></div>
+          <div class="fund__de" aria-hidden="true">de</div>
+          <div class="fund__logo" data-logo="fund" aria-label="VÍDERA"></div>
+        </div>
+        <div class="fund__caps">
+          <p class="fcap">Vitória e Raquel.</p>
+          <p class="fcap"><b>VÍ</b>tória → <b>RA</b>quel</p>
+          <p class="fcap">De Vitória pra Raquel. De Raquel pra Vitória.</p>
+          <p class="fcap"><em>Movimento. Ação.</em></p>
+        </div>
+        <ul class="fusion" aria-label="A marca é a fusão de">
+          <li>mentes criativas</li><li>visões complementares</li><li>personalidades distintas</li><li>sensibilidades diferentes</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PILARES ──────────────────────────── -->
+    <section class="pilares" id="pilares">
+      <div class="head">
+        <p class="eyebrow">03 · Os 3 pilares</p>
+        <h2 class="h2" data-split>Energia, profundidade<br><em>e memórias.</em></h2>
+        <p class="lead">Passe o mouse ou toque no card. Sim, nós declaramos guerra.</p>
+      </div>
+      <div class="pillars"></div>
+    </section>
+
+    <!-- LOGO ─────────────────────────────── -->
+    <section class="identidade" id="identidade">
+      <div class="head">
+        <p class="eyebrow">04 · Logotipo</p>
+        <h2 class="h2" data-split>De Vitória pra Raquel.<br><em>Movimento. Ação.</em></h2>
+      </div>
+      <div class="logo-stage" data-v="principal">
+        <div class="logo-stage__light" aria-hidden="true"></div>
+        <div class="logo-stage__logo"></div>
+        <p class="logo-stage__hint">Passe o mouse: os recortes em degradê se soltam.</p>
+      </div>
+      <div class="versions" role="tablist">
+        <button role="tab" aria-selected="true" data-v="principal">Branca principal</button>
+        <button role="tab" aria-selected="false" data-v="preto-principal">Preto principal</button>
+        <button role="tab" aria-selected="false" data-v="branca">Branca</button>
+        <button role="tab" aria-selected="false" data-v="preto">Preto</button>
+        <button role="tab" aria-selected="false" data-v="cinza">Branca com degradê cinza</button>
+      </div>
+    </section>
+
+    <!-- CORES ────────────────────────────── -->
+    <section class="cores">
+      <div class="head">
+        <p class="eyebrow">05 · Cores</p>
+        <h2 class="h2" data-split>Laranja é energia.<br><em>Roxo é profundidade.</em></h2>
+      </div>
+      <div class="families">
+        <article class="fam fam--o"><h3>Laranja</h3><p>Energia · Vida · Movimento · Calor · Presença · Intensidade</p></article>
+        <article class="fam fam--p"><h3>Roxo</h3><p>Profundidade · Consciência · Espiritualidade · Memória · Identidade · Visão</p></article>
+      </div>
+      <div class="mixer">
+        <div class="mixer__bar"><span class="mixer__knob" tabindex="0" role="slider" aria-label="Misturar energia e profundidade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></span></div>
+        <div class="mixer__labels"><span>Energia</span><span class="mixer__hex">#B2655F</span><span>Profundidade</span></div>
+      </div>
+      <div class="swatches"></div>
+      <div class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- ELEMENTOS GRÁFICOS ───────────────── -->
+    <section class="elementos">
+      <div class="head">
+        <p class="eyebrow">06 · Elementos gráficos</p>
+        <h2 class="h2" data-split>Três formas,<br><em>uma linguagem.</em></h2>
+        <div class="legend"><span><svg viewBox="0 0 100 100"><path d=""/></svg>energia</span><span><svg viewBox="0 0 100 100"><path d=""/></svg>profundidade</span><span><svg viewBox="0 0 100 100"><path d=""/></svg>memórias</span></div>
+      </div>
+      <div class="tiles" aria-label="Pattern interativo: passe o mouse sobre as formas"></div>
+    </section>
+
+    <!-- 3Ps ──────────────────────────────── -->
+    <section class="ps">
+      <div class="head">
+        <p class="eyebrow">07 · Os 3P’s</p>
+      </div>
+      <article class="p p--1">
+        <span class="p__n">P</span>
+        <div><h3>Promessa</h3><p class="p__big">Fazer sua marca ser percebida de verdade e transformar a jornada de crescimento do seu negócio em <em>memória viva.</em></p></div>
+      </article>
+      <article class="p p--2">
+        <span class="p__n">P</span>
+        <div>
+          <h3>Posicionamento</h3>
+          <p class="p__big">Uma agência de social media que vai <em>extrair o melhor</em> da sua marca.</p>
+          <p class="p__not"><s>Produtora de conteúdo.</s> <s>Gestão de rede social.</s></p>
+          <div class="territory"><span>vida real</span><span>processos reais</span><span>histórias reais</span><span>marcas vivas</span><span>jornadas documentadas</span></div>
+          <blockquote>“Não criamos personagens. <em>Revelamos pessoas.</em>”</blockquote>
+        </div>
+      </article>
+      <article class="p p--3">
+        <span class="p__n">P</span>
+        <div>
+          <h3>Público-alvo</h3>
+          <p class="p__big">A VÍDERA não fala com massas. Ela se conecta com <em>pessoas específicas.</em></p>
+          <div class="cols">
+            <div><h4>Pessoas e marcas que</h4><ul><li>amam a vida</li><li>valorizam processo</li><li>acreditam na jornada</li><li>vivem com intenção</li><li>constroem com propósito</li><li>querem deixar legado</li></ul></div>
+            <div><h4>Perfis práticos</h4><ul><li>empreendedores de missão</li><li>marcas autorais</li><li>founders conscientes</li><li>líderes de comunidades</li><li>negócios com causa</li><li>projetos com impacto</li><li>marcas em construção de identidade</li></ul></div>
+          </div>
+          <p class="p__sign">Se estamos com você, é porque acreditamos juntos.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- VOZ ──────────────────────────────── -->
+    <section class="voz">
+      <div class="head">
+        <p class="eyebrow">08 · Voz da marca</p>
+        <h2 class="h2" data-split>Fala como quem vive.<br><em>Não como quem vende.</em></h2>
+      </div>
+      <div class="traits"><span>poética</span><span>profunda</span><span>sensível</span><span>intensa</span><span>humana</span><span>simbólica</span><span>verdadeira</span></div>
+      <div class="tones">
+        <div><h4>Tom emocional</h4><p>calor humano · presença · acolhimento · intensidade</p></div>
+        <div><h4>Tom institucional</h4><p>firme · elegante · consciente · seguro · maduro</p></div>
+        <div><h4>Tom narrativo</h4><p>cinematográfico · existencial · simbólico · sensorial</p></div>
+      </div>
+      <div class="writes">
+        <h3>Como a VÍDERA escreve</h3>
+        <ul class="writes__rules"><li>Frases curtas e densas</li><li>Linguagem simbólica</li><li>Construção por camadas</li><li>Pouca explicação, <em>mais evocação</em></li><li>Menos didatismo, <em>mais sensação</em></li></ul>
+        <p class="typer" aria-live="polite"><span class="typer__text"></span><span class="typer__caret">|</span></p>
+      </div>
+    </section>
+
+    <!-- SHOWROOM 3D ──────────────────────── -->
+    <section class="showroom" id="showroom">
+      <div class="head">
+        <p class="eyebrow">09 · Showroom 3D</p>
+        <h2 class="h2" data-split>Gire, toque,<br><em>experimente.</em></h2>
+      </div>
+      <div class="sr__viewport">
+        <canvas class="sr__canvas" aria-label="Mockups 3D interativos da VÍDERA"></canvas>
+        <div class="vf vf--sr" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="sr__ui">
+          <div class="sr__tabs" role="tablist"></div>
+          <div class="sr__info"><h3 class="sr__name">Cartão de visita</h3><p class="sr__desc"></p><p class="sr__help"><b>Arraste</b> para girar · <b>Clique</b> no objeto para interagir</p></div>
+        </div>
+        <div class="sr__loading">Montando a cena…</div>
+      </div>
+    </section>
+
+    <!-- APLICAÇÕES ───────────────────────── -->
+    <section class="apps" id="aplicacoes">
+      <div class="apps__pin">
+        <div class="apps__track">
+          <div class="apps__head">
+            <p class="eyebrow">10 · Aplicações</p>
+            <h2 class="h2">A marca<br><em>em cena.</em></h2>
+            <p class="lead">Mockups oficiais. Clique para ampliar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FECHAMENTO ───────────────────────── -->
+    <section class="fim">
+      <div class="fim__lines">
+        <p data-split>O que é vivido merece ser <em>visto.</em></p>
+        <p data-split>O que é visto merece ser <em>lembrado.</em></p>
+        <p data-split>O que é lembrado vira <em>legado.</em></p>
+      </div>
+      <div class="fim__logo" data-logo="fim"></div>
+      <div class="contacts">
+        <p><span>Instagram</span><b class="sel">@viderapublicidade</b></p>
+        <p><span>E-mail</span><b class="sel">viderapublicidade@gmail.com</b><button class="copy" data-copy="viderapublicidade@gmail.com">Copiar</button></p>
+      </div>
+    </section>
+
+    <!-- CRÉDITO ──────────────────────────── -->
+    <section class="credito" id="credito">
+      <div class="credito__inner">
+        <p class="eyebrow">Créditos do projeto</p>
+        <p class="credito__by">Identidade visual e brandbook interativo desenvolvidos por</p>
+        <h2 class="credito__mark" aria-label="BRITTO* GROUP"><span class="cm-word">BRITTO</span><span class="cm-ast" aria-hidden="true"><i>*</i></span><span class="cm-word">GROUP</span></h2>
+        <ul class="credito__list">
+          <li><span>Cliente</span>Vídera Publicidade</li>
+          <li><span>Projeto</span>Brandbook “Extrair o melhor de cada marca”</li>
+          <li><span>Entregas</span>Conceito, identidade visual, aplicações e brandbook interativo</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__logo" data-logo="footer"></div>
+    <p>Se não for pra ir com energia, não é VÍDERA.</p>
+    <a href="#credito" class="footer__by">Feito por <span class="bg-mark">BRITTO<span class="bg-ast" aria-hidden="true">*</span> GROUP</span></a>
+  </footer>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Visualização" hidden>
+    <button class="lightbox__close" aria-label="Fechar">×</button>
+    <button class="lightbox__nav lightbox__prev" aria-label="Anterior">‹</button>
+    <figure class="lightbox__fig"><div class="lightbox__media"></div><figcaption></figcaption></figure>
+    <button class="lightbox__nav lightbox__next" aria-label="Próxima">›</button>
+  </div>
+</body>
+</html>

@@ -43,3 +43,20 @@ Também funciona em qualquer hospedagem estática (GitHub Pages, Netlify, Vercel
 - Os mockups, patterns e peças digitais são carregados diretamente da pasta do Google Drive, que está compartilhada como “qualquer pessoa com o link”. Se o compartilhamento for removido, as imagens dão lugar a um marcador com o símbolo.
 - Bibliotecas por CDN: Three.js 0.160, GSAP 3.12.5, Lenis 1.1.13 e Google Fonts (Libre Baskerville como substituta web da Baskerville, e Inter).
 - Respeita `prefers-reduced-motion`.
+
+---
+
+# VÍDERA · Brandbook interativo (`/videra/`)
+
+Página da marca **VÍDERA Publicidade** (“Extrair o melhor de cada marca”), feita a partir do brandbook e dos arquivos da pasta VÍDERA PUBLICIDADE no Drive da BRITTO* GROUP.
+
+- **Logo 3D** extrudada a partir da logo oficial (vetorizada de `LOGO PRETO.png`), com os recortes em degradê na face.
+- **Origem do nome**: VIDERE (latim) entrando em foco; VIDERE → VÍDERA → VIDA.
+- **Fundadoras**: VÍtoria + RAquel → VÍ de RA → vídera.
+- **Pilares** (Energia, Profundidade, Memórias) em cards que viram para mostrar a “guerra contra”.
+- **Logotipo** com 5 versões, **cores** com misturador laranja ↔ roxo, **elementos gráficos** interativos, **3P’s**, **voz da marca**.
+- **Showroom 3D**: cartões, agenda, copo, crachá e letreiro com neon.
+- **Aplicações**: mockups oficiais (cartão, agenda e camiseta com cópia local; os demais vêm do Drive).
+- Créditos BRITTO* GROUP no topo, em uma seção final e no rodapé.
+
+Endereço com o GitHub Pages ativado: `https://gabritomelo10-create.github.io/clinicaanmar/videra/`
