@@ -53,13 +53,10 @@ Página da marca **VÍDERA Publicidade** (“Extrair o melhor de cada marca”),
 - **Abertura** com o pattern oficial (estrela, triângulo e quadro) sobre o degradê da marca; as formas acendem sob o mouse. A logo (vetorizada de `LOGO PRETO.png`) monta os recortes em degradê.
 - **Conceito do logotipo**: a história monta a logo — VÍ de Vitória, RA de Raquel, de uma pra outra e de volta, o caminho vira os recortes em degradê: “Movimento. Ação.”
 - **Origem** (VIDERE → VÍDERA → VIDA) com a agenda entrando em foco; frase-manifesto sobre a camiseta.
-- **Fundadoras**: cards da Ana Vitória e da Raquel Cabral (VÍ + RA = vídera).
 - **Pilares** em painéis com imagem que se abrem e mostram a “guerra contra”.
 - **Elementos gráficos**: uma forma para cada valor — estrela = Energia (a centelha), triângulo para baixo = Profundidade, retângulo = Memórias (a polaroid) — e o pattern interativo.
 - **Logotipo** (4 versões), **cores**, **tipografia** e **promessa**.
 - **Galeria giratória**: todos os mockups num anel 3D em CSS que gira sozinho, com arraste e inércia, setas, giro extra no scroll e clique para ampliar (sem WebGL).
 - Créditos BRITTO* GROUP no topo, em uma seção final e no rodapé.
-
-**Fotos das fundadoras:** salve como `videra/assets/founder-ana.jpg` e `videra/assets/founder-raquel.jpg` (retrato, proporção 4:5). Enquanto não existirem, aparece um marcador com o nome.
 
 Endereço com o GitHub Pages ativado: `https://gabritomelo10-create.github.io/clinicaanmar/videra/`

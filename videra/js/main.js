@@ -1,5 +1,5 @@
 import { logoSVG } from './logo.js';
-import { C, PALETTE, PILLARS, SHAPES, MK, CROPS, MOCKUPS, FOUNDERS, driveImg, driveThumb, driveView } from './data.js';
+import { C, PALETTE, PILLARS, SHAPES, MK, CROPS, MOCKUPS, driveImg, driveThumb, driveView } from './data.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -90,19 +90,6 @@ buildHero();
 let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(buildHero, 200); });
 hero.addEventListener('pointermove', (e) => light(cellAt(heroSvg, heroGrid, e)));
 setInterval(() => { if (!reduced) light(heroGrid.cells[Math.floor(Math.random() * heroGrid.cells.length)], 1400); }, 420);
-
-// ── Fundadoras ──────────────────────────────────────────
-$('.founders__grid').innerHTML = FOUNDERS.map((f) => `
-  <article class="founder" style="--c:${f.color}">
-    <div class="founder__ph">${logoSVG({ fill: C.white, shards: false })}<small>Foto de ${f.name}</small></div>
-    <span class="founder__syl" style="color:${f.color}">${f.syl}</span>
-    <div class="founder__info"><h3>${f.name}</h3><p>${f.role} · VÍDERA</p></div>
-  </article>`).join('');
-$$('.founder').forEach((el, i) => {
-  const probe = new Image();
-  probe.onload = () => $('.founder__ph', el).replaceWith(makeImg({ local: FOUNDERS[i].photo, name: FOUNDERS[i].name }));
-  probe.src = FOUNDERS[i].photo;
-});
 
 // ── Versões da logo ─────────────────────────────────────
 const stage = $('.logo-stage'), stageLogo = $('.logo-stage__logo');
@@ -448,7 +435,6 @@ function setupScroll() {
   // origem: "Videre" entra em foco (ser visto)
   gsap.fromTo('.focus-word', { filter: 'blur(22px)', opacity: 0.2, scale: 1.15 }, { filter: 'blur(0px)', opacity: 1, scale: 1, ease: 'none', scrollTrigger: { trigger: '.origem', start: 'top 85%', end: 'center 55%', scrub: true } });
   gsap.fromTo('.meanings li, .morph > *', { x: -40, opacity: 0 }, { x: 0, opacity: 1, stagger: 0.12, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.meanings', start: 'top 85%' } });
-  gsap.fromTo('.founder', { y: 120, opacity: 0, rotate: (i) => (i ? 4 : -4) }, { y: 0, opacity: 1, rotate: 0, duration: 1.4, stagger: 0.15, ease: 'expo.out', scrollTrigger: { trigger: '.founders__grid', start: 'top 80%' } });
 
   conceitoTimeline();
 

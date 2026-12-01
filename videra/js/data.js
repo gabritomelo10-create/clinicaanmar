@@ -52,10 +52,5 @@ export const CROPS = {
 };
 export const MOCKUPS = Object.values(MK);
 
-// Fotos das fundadoras: coloque os arquivos em videra/assets/ com estes nomes.
-export const FOUNDERS = [
-  { name: 'Ana Vitória', role: 'Founder', syl: 'VÍ', photo: 'assets/founder-ana.jpg', color: '#FD8B20' },
-  { name: 'Raquel Cabral', role: 'Founder', syl: 'RA', photo: 'assets/founder-raquel.jpg', color: '#A094F6' },
-];
 
 export const PATTERN_IMG = '1_NsRRg6hAD2JbAhWcRxpKVF0v9DAnZTR';
