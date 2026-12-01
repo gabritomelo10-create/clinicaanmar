@@ -18,9 +18,9 @@ export const PALETTE = [
 ];
 
 export const PILLARS = [
-  { key: 'energia', name: 'Energia', shape: 'frame', quote: 'Se não for pra ir com <b>energia</b>, não é VÍDERA.', war: ['Mesmice', 'Rotina', 'Moleza'] },
-  { key: 'profundidade', name: 'Profundidade', shape: 'tri', quote: 'Conteúdo real vem de <b>dentro</b> pra <b>fora</b>.', war: ['Superficial', 'Artificial', 'Genérico'] },
-  { key: 'memorias', name: 'Memórias', shape: 'star', quote: 'Toda <b>jornada</b> tem uma história que <b>merece</b> ser contada.', war: ['Medo de se arriscar', 'Vida automática', 'Coleção de arrependimentos'] },
+  { key: 'energia', name: 'Energia', shape: 'star', form: 'A estrela', meaning: 'a centelha de energia', quote: 'Se não for pra ir com <b>energia</b>, não é VÍDERA.', war: ['Mesmice', 'Rotina', 'Moleza'] },
+  { key: 'profundidade', name: 'Profundidade', shape: 'tri', form: 'O triângulo para baixo', meaning: 'indica a profundidade', quote: 'Conteúdo real vem de <b>dentro</b> pra <b>fora</b>.', war: ['Superficial', 'Artificial', 'Genérico'] },
+  { key: 'memorias', name: 'Memórias', shape: 'frame', form: 'O retângulo', meaning: 'forma uma polaroid', quote: 'Toda <b>jornada</b> tem uma história que <b>merece</b> ser contada.', war: ['Medo de se arriscar', 'Vida automática', 'Coleção de arrependimentos'] },
 ];
 
 // Formas dos elementos gráficos, em caixa 100×100.

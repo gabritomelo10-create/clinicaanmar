@@ -55,9 +55,9 @@ Página da marca **VÍDERA Publicidade** (“Extrair o melhor de cada marca”),
 - **Origem** (VIDERE → VÍDERA → VIDA) com a agenda entrando em foco; frase-manifesto sobre a camiseta.
 - **Fundadoras**: cards da Ana Vitória e da Raquel Cabral (VÍ + RA = vídera).
 - **Pilares** em painéis com imagem que se abrem e mostram a “guerra contra”.
-- **Elementos gráficos**: uma forma para cada valor — estrela = Energia, triângulo = Profundidade, quadro = Memórias — e o pattern interativo.
+- **Elementos gráficos**: uma forma para cada valor — estrela = Energia (a centelha), triângulo para baixo = Profundidade, retângulo = Memórias (a polaroid) — e o pattern interativo.
 - **Logotipo** (4 versões), **cores**, **tipografia** e **promessa**.
-- **Showroom 3D**: cartões, agenda, copo e crachá. **Aplicações**: mosaico com todos os mockups.
+- **Galeria giratória**: todos os mockups num anel 3D em CSS que gira sozinho, com arraste e inércia, setas, giro extra no scroll e clique para ampliar (sem WebGL).
 - Créditos BRITTO* GROUP no topo, em uma seção final e no rodapé.
 
 **Fotos das fundadoras:** salve como `videra/assets/founder-ana.jpg` e `videra/assets/founder-raquel.jpg` (retrato, proporção 4:5). Enquanto não existirem, aparece um marcador com o nome.

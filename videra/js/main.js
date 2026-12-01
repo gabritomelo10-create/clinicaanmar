@@ -57,7 +57,7 @@ function splitChars(el) {
 $$('[data-split]').forEach(splitChars);
 
 // ── Grade de pattern (abertura e laboratório) ───────────
-const ORDER = ['frame', 'tri', 'star']; // energia · profundidade · memórias
+const ORDER = ['star', 'tri', 'frame']; // energia (centelha) · profundidade (triângulo para baixo) · memórias (polaroid)
 function patternGrid(svg, { cols, rows, cell, order = (r, c) => ORDER[(r + c) % 3] }) {
   svg.setAttribute('viewBox', `0 0 ${cols * cell} ${rows * cell}`);
   let html = '';
@@ -131,10 +131,12 @@ $('.values').innerHTML = PILLARS.map((p, i) => `
       <div class="value__face value__front">
         <svg class="value__shape" viewBox="-4 -4 108 108" aria-hidden="true">
           <defs><linearGradient id="vg${i}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${C.motion}"/><stop offset="1" stop-color="${C.pulse}"/></linearGradient></defs>
+          ${p.shape === 'frame' ? `<rect class="polaroid" x="0" y="0" width="100" height="100" rx="2" stroke="url(#vg${i})"/>` : ''}
           <path d="${SHAPES[p.shape]}" stroke="url(#vg${i})"/>
         </svg>
         <span class="value__n">Valor 0${i + 1}</span>
         <h3>${p.name}</h3>
+        <p class="value__form">${p.form} · <b>${p.meaning}</b></p>
         <p>“${p.quote}”</p>
       </div>
       <div class="value__face value__back">
@@ -234,17 +236,82 @@ bar.addEventListener('pointerup', () => (dragging = false));
 knob.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') mixT = setMix(mixT - 0.05); if (e.key === 'ArrowRight') mixT = setMix(mixT + 0.05); });
 hexBtn.addEventListener('click', () => copy(hexBtn.textContent));
 
-// ── Mockups (mosaico + lightbox) ────────────────────────
+// ── Mockups: galeria giratória + lightbox ───────────────
 const ALL = [...MOCKUPS, CROPS.agenda, CROPS.cartao, CROPS.camisa];
-const mas = $('.masonry');
-ALL.forEach((m, i) => {
-  const f = document.createElement('figure');
-  f.className = 'tile-m'; f.dataset.cursor = 'Ver';
-  f.appendChild(makeImg(m, { w: 1400 }));
-  f.insertAdjacentHTML('beforeend', `<figcaption><h3>${m.name}</h3><p>${m.spec}</p></figcaption>`);
-  f.addEventListener('click', () => openLightbox(ALL, i));
-  mas.appendChild(f);
-});
+const carousel = (() => {
+  const stage = $('.carousel__stage'), ring = $('.carousel__ring');
+  const capH = $('.carousel__caption h3'), capP = $('.carousel__caption p');
+  const N = ALL.length, STEP = 360 / N;
+  const items = ALL.map((m, i) => {
+    const f = document.createElement('figure');
+    f.className = 'carousel__item'; f.dataset.cursor = 'Ver';
+    f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', `${m.name}: ampliar`);
+    f.appendChild(makeImg(m, { w: 1400 }));
+    f.insertAdjacentHTML('beforeend', `<figcaption>${m.name}</figcaption>`);
+    ring.appendChild(f);
+    return f;
+  });
+  let R = 0, angle = 0, target = 0, vel = 0, scrollAdd = 0, dragging = false, moved = 0, front = -1, idleAt = 0, visible = true;
+  const layout = () => {
+    const w = items[0].offsetWidth || 300;
+    R = Math.round((w * 1.12) / (2 * Math.tan(Math.PI / N)));
+    items.forEach((f, i) => (f.style.transform = `rotateY(${i * STEP}deg) translateZ(${R}px)`));
+    ring.style.setProperty('--r', `${R}px`);
+  };
+  const render = () => {
+    const a = angle + scrollAdd;
+    ring.style.transform = `translateZ(${-R}px) rotateY(${-a}deg)`;
+    items.forEach((f, i) => {
+      let d = ((i * STEP - a) % 360 + 540) % 360 - 180; // −180…180, 0 = de frente
+      const t = Math.cos((d * Math.PI) / 180);           // 1 frente, −1 fundo
+      f.style.setProperty('--lit', ((t + 1) / 2).toFixed(3));
+      f.style.zIndex = Math.round((t + 1) * 50);
+    });
+    const k = ((Math.round(a / STEP) % N) + N) % N;
+    if (k !== front) {
+      front = k;
+      items.forEach((f, i) => f.classList.toggle('is-front', i === k));
+      capH.textContent = ALL[k].name; capP.textContent = ALL[k].spec;
+    }
+  };
+  const snap = (dir) => { target = (Math.round((angle + scrollAdd) / STEP) + dir) * STEP - scrollAdd; vel = 0; idleAt = performance.now(); };
+  const tick = (now) => {
+    if (visible) {
+      if (!dragging) {
+        if (target !== null) { angle += (target - angle) * 0.08; if (Math.abs(target - angle) < 0.02) { angle = target; target = null; } }
+        else if (Math.abs(vel) > 0.01) { angle += vel; vel *= 0.94; if (Math.abs(vel) < 0.05) snap(0); }
+        else if (!reduced && now - idleAt > 2600) angle += 0.06;
+      }
+      render();
+    }
+    requestAnimationFrame(tick);
+  };
+  target = null;
+  // arrastar com inércia
+  let lastX = 0, lastT = 0;
+  stage.addEventListener('pointerdown', (e) => { dragging = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0; target = null; stage.setPointerCapture(e.pointerId); stage.classList.add('is-drag'); });
+  stage.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, now = performance.now();
+    moved += Math.abs(dx); angle -= dx * 0.22; vel = (-dx * 0.22) / Math.max(1, (now - lastT) / 16);
+    lastX = e.clientX; lastT = now;
+  });
+  const up = (e) => {
+    if (!dragging) return;
+    dragging = false; idleAt = performance.now(); stage.classList.remove('is-drag');
+    if (moved < 6) { const f = document.elementFromPoint(e.clientX, e.clientY)?.closest('.carousel__item'); if (f) open(items.indexOf(f)); }
+    else if (Math.abs(vel) < 0.3) snap(0);
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+  const open = (i) => { if (i === front) openLightbox(ALL, i); else { target = i * STEP - scrollAdd + Math.round((angle + scrollAdd - i * STEP) / 360) * 360; idleAt = performance.now(); } };
+  items.forEach((f, i) => f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(ALL, i); } }));
+  $$('.carousel__nav').forEach((b) => b.addEventListener('click', () => snap(+b.dataset.dir)));
+  stage.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') snap(1); if (e.key === 'ArrowLeft') snap(-1); });
+  new IntersectionObserver(([e]) => (visible = e.isIntersecting), { rootMargin: '200px' }).observe(stage);
+  addEventListener('resize', layout);
+  layout(); render(); requestAnimationFrame(tick);
+  return { setScroll: (v) => (scrollAdd = v) };
+})();
 const lb = $('.lightbox');
 let lbItems = [], lbI = 0, lenis = null;
 function renderLb() {
@@ -285,19 +352,8 @@ if (fine) {
     cur.classList.toggle('is-hover', !!t && !lab);
     if (lab) label.textContent = lab;
   });
-  $('.sr__canvas').dataset.cursor = 'Arraste';
   (function loop() { r.x += (p.x - r.x) * 0.2; r.y += (p.y - r.y) * 0.2; dot.style.transform = `translate(${p.x}px,${p.y}px)`; ring.style.transform = `translate(${r.x}px,${r.y}px)`; requestAnimationFrame(loop); })();
 }
-
-// ── Showroom 3D (sob demanda) ───────────────────────────
-const srC = $('.sr__canvas');
-const io = new IntersectionObserver(([e]) => {
-  if (!e.isIntersecting) return;
-  io.disconnect();
-  import('./showroom.js').then((m) => m.initShowroom({ canvas: srC, tabs: $('.sr__tabs'), nameEl: $('.sr__name'), descEl: $('.sr__desc'), loadingEl: $('.sr__loading') }))
-    .catch((err) => { console.warn(err); $('.sr__loading').textContent = 'Seu navegador não suporta WebGL.'; });
-}, { rootMargin: '600px' });
-io.observe(srC);
 
 // ── Abertura ────────────────────────────────────────────
 const loader = $('.loader');
@@ -397,7 +453,7 @@ function setupScroll() {
   conceitoTimeline();
 
   gsap.fromTo('.logo-stage', { clipPath: 'inset(10% 10% 10% 10% round 22px)' }, { clipPath: 'inset(0% 0% 0% 0% round 22px)', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.logo-stage', start: 'top 85%' } });
-  $$('.value__shape path').forEach((p) => {
+  $$('.value__shape path, .value__shape .polaroid').forEach((p) => {
     p.setAttribute('pathLength', '1');
     gsap.fromTo(p, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut', scrollTrigger: { trigger: p, start: 'top 88%' } });
   });
@@ -407,7 +463,9 @@ function setupScroll() {
   gsap.fromTo('.mixer__knob', { left: '0%' }, { left: '50%', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.mixer', start: 'top 90%' } });
   gsap.fromTo('.stripe', { y: 50, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.05, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.stripes', start: 'top 90%' } });
   gsap.fromTo('.chips span', { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.06, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.chips', start: 'top 95%' } });
-  ST.batch('.tile-m', { start: 'top 92%', once: true, onEnter: (els) => gsap.fromTo(els, { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.08, ease: 'expo.out' }) });
+  // galeria: entra inclinada e o scroll dá um giro extra
+  gsap.fromTo('.carousel__ring-wrap', { rotateX: 28, scale: 0.7, opacity: 0 }, { rotateX: 0, scale: 1, opacity: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.carousel__stage', start: 'top 85%' } });
+  ST.create({ trigger: '.carousel', start: 'top bottom', end: 'bottom top', scrub: true, onUpdate: (s) => carousel.setScroll(s.progress * 120) });
   gsap.fromTo('.cm-word', { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.4, stagger: 0.15, ease: 'expo.out', scrollTrigger: { trigger: '.credito__mark', start: 'top 85%' } });
   gsap.fromTo('.cm-ast', { rotate: -180, scale: 0 }, { rotate: 0, scale: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.credito__mark', start: 'top 85%' } });
   gsap.fromTo('.credito__list li', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.credito__list', start: 'top 92%' } });

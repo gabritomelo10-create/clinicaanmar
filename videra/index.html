@@ -11,12 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script type="importmap">
-  { "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  } }
-  </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
@@ -156,9 +150,9 @@
           <div class="lab__tools">
             <div class="seg" role="group" aria-label="Destacar valor">
               <button class="is-on" data-f="all">Todos</button>
-              <button data-f="frame">Energia</button>
+              <button data-f="star">Energia</button>
               <button data-f="tri">Profundidade</button>
-              <button data-f="star">Memórias</button>
+              <button data-f="frame">Memórias</button>
             </div>
             <div class="seg" role="group" aria-label="Cor do pattern">
               <button class="is-on" data-c="orange" aria-label="Laranja"><i style="background:#FD8B20"></i></button>
@@ -217,27 +211,22 @@
       <blockquote class="quote__text" data-split>Quando alguém te enxerga de verdade,<br>você se sente <em>vivo.</em></blockquote>
     </section>
 
-    <section class="showroom">
-      <div class="head">
-        <p class="eyebrow">05 · Showroom 3D</p>
-        <h2 class="h2">Gire. Toque. <span class="grad">Experimente.</span></h2>
-      </div>
-      <div class="sr__viewport">
-        <canvas class="sr__canvas" aria-label="Mockups 3D interativos da VÍDERA"></canvas>
-        <div class="sr__ui">
-          <div class="sr__tabs" role="tablist"></div>
-          <div class="sr__info"><h3 class="sr__name">Cartões</h3><p class="sr__desc"></p><p class="sr__help"><b>Arraste</b> para girar · <b>clique</b> no objeto</p></div>
-        </div>
-        <div class="sr__loading">Montando a cena…</div>
-      </div>
-    </section>
-
-    <section class="apps" id="aplicacoes">
+    <!-- Galeria giratória: os mockups num anel 3D -->
+    <section class="carousel" id="aplicacoes">
       <div class="head head--row">
-        <div><p class="eyebrow">05 · Aplicações</p><h2 class="h2">Todos os <span class="grad">mockups.</span></h2></div>
-        <p class="lead">Clique para ampliar.</p>
+        <div><p class="eyebrow">05 · Aplicações</p><h2 class="h2">Galeria <span class="grad">giratória.</span></h2></div>
+        <p class="lead">Arraste para girar · clique para ampliar</p>
       </div>
-      <div class="masonry"></div>
+      <div class="carousel__stage" data-cursor="Arraste">
+        <div class="carousel__glow" aria-hidden="true"></div>
+        <div class="carousel__ring-wrap"><div class="carousel__ring"></div></div>
+        <div class="carousel__floor" aria-hidden="true"></div>
+      </div>
+      <div class="carousel__bar">
+        <button class="carousel__nav" data-dir="-1" aria-label="Mockup anterior">←</button>
+        <div class="carousel__caption" aria-live="polite"><h3></h3><p></p></div>
+        <button class="carousel__nav" data-dir="1" aria-label="Próximo mockup">→</button>
+      </div>
     </section>
 
     <section class="quote quote--posters">
