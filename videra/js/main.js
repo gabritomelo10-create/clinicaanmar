@@ -65,6 +65,37 @@ function splitChars(el) {
 }
 $$('[data-split]').forEach(splitChars);
 
+// ── Fundo da abertura: pattern oficial (estrela · triângulo · quadro) ──
+const ORDER = ['star', 'tri', 'frame'];
+const pat = $('.hero__pattern'), hero = $('.hero');
+let cells = [], cols = 0, rows = 0, cellPx = 0;
+function buildPattern() {
+  const w = hero.clientWidth, h = hero.clientHeight;
+  cellPx = Math.max(90, Math.min(170, w / 9));
+  cols = Math.ceil(w / cellPx); rows = Math.ceil(h / cellPx);
+  pat.setAttribute('viewBox', `0 0 ${cols * cellPx} ${rows * cellPx}`);
+  let html = '';
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    html += `<g class="c" transform="translate(${c * cellPx} ${r * cellPx})"><rect width="${cellPx}" height="${cellPx}" stroke-dasharray="420"/>` +
+      `<g transform="scale(${cellPx / 100})"><path d="${SHAPES[ORDER[(r + c) % 3]]}" vector-effect="non-scaling-stroke" stroke-dasharray="420"/></g></g>`;
+  }
+  pat.innerHTML = html;
+  cells = $$('.c', pat);
+}
+buildPattern();
+let resizeT;
+addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(buildPattern, 200); });
+const light = (g, ms = 700) => { if (!g) return; g.classList.add('on'); clearTimeout(g._t); g._t = setTimeout(() => g.classList.remove('on'), ms); };
+hero.addEventListener('pointermove', (e) => {
+  // o SVG usa "slice": converte a posição do mouse para as coordenadas do viewBox
+  const r = hero.getBoundingClientRect(), vw = cols * cellPx, vh = rows * cellPx;
+  const k = Math.max(r.width / vw, r.height / vh);
+  const x = (e.clientX - r.left - (r.width - vw * k) / 2) / k, y = (e.clientY - r.top - (r.height - vh * k) / 2) / k;
+  const c = Math.floor(x / cellPx), row = Math.floor(y / cellPx);
+  if (c >= 0 && c < cols && row >= 0 && row < rows) light(cells[row * cols + c]);
+});
+setInterval(() => { if (!reduced && cells.length) light(cells[Math.floor(Math.random() * cells.length)], 1400); }, 420);
+
 // ── Fundadoras ──────────────────────────────────────────
 $('.founders__grid').innerHTML = FOUNDERS.map((f) => `
   <article class="founder" style="--c:${f.color}">
@@ -133,7 +164,22 @@ $('.stripes').addEventListener('click', (e) => { const b = e.target.closest('.st
 $$('.copy').forEach((b) => b.addEventListener('click', () => copy(b.dataset.copy)));
 
 // ── Elementos gráficos ──────────────────────────────────
-const ORDER = ['star', 'tri', 'frame'];
+// Cada forma é um dos 3 valores da VÍDERA
+$('.values').innerHTML = PILLARS.map((p, i) => `
+  <article class="value value--${p.key}">
+    <svg class="value__shape" viewBox="-4 -4 108 108" aria-hidden="true">
+      <defs><linearGradient id="vg${i}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${C.motion}"/><stop offset="1" stop-color="${C.pulse}"/></linearGradient></defs>
+      <path d="${SHAPES[p.shape]}" stroke="url(#vg${i})"/>
+    </svg>
+    <span class="value__n">Valor 0${i + 1}</span>
+    <h3>${p.name}</h3>
+    <p>“${p.quote}”</p>
+  </article>`).join('');
+$$('.value').forEach((v) => v.addEventListener('pointerenter', () => {
+  if (!hasGsap) return;
+  const p = $('path', v), len = p.getTotalLength();
+  gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' });
+}));
 $$('.legend span').forEach((s) => s.insertAdjacentHTML('afterbegin', `<svg viewBox="-4 -4 108 108" aria-hidden="true"><path d="${SHAPES[s.dataset.k]}"/></svg>`));
 $('.tiles').innerHTML = Array.from({ length: 24 }, (_, i) => {
   const k = (i + Math.floor(i / 6)) % 3;
@@ -225,7 +271,8 @@ function intro() {
     .fromTo($$('.loader .l'), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.07, ease: 'expo.out' })
     .fromTo($$('.loader .shard'), { x: -260 }, { x: 0, duration: 0.8, stagger: 0.08, ease: 'expo.out' }, 0.5)
     .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut', onComplete: () => loader.remove() }, 1.6)
-    .fromTo('.hero__media', { scale: 1.25, filter: 'blur(14px)' }, { scale: 1, filter: 'blur(0px)', duration: 2.2, ease: 'expo.out' }, 1.8)
+    .fromTo('.hero__grad', { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 2.2, ease: 'expo.out' }, 1.7)
+    .fromTo('.hero__pattern rect, .hero__pattern path', { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 2.4, stagger: { each: 0.004, from: 'center' }, ease: 'power2.out' }, 1.9)
     .fromTo($$('.hero__logo .l'), { yPercent: 80, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, stagger: 0.07, ease: 'expo.out' }, 2.1)
     .fromTo($$('.hero__logo .shard'), { x: -300 }, { x: 0, duration: 1, stagger: 0.08, ease: 'expo.out' }, 2.5)
     .fromTo('.hero__tag .split-char', { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.02, ease: 'expo.out' }, 2.6)
@@ -252,7 +299,7 @@ function setupScroll() {
   $$('.nav__links a').forEach((a) => { const sec = $(a.getAttribute('href')); if (sec) ST.create({ trigger: sec, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => a.classList.toggle('is-active', s.isActive) }); });
 
   // paralaxe em todas as imagens de fundo
-  gsap.to('.hero__media', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero__bg', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero__content', { yPercent: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   $$('.quote__media, .fim__media').forEach((m) => gsap.fromTo(m, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
   $$('.origem__img .img, .founders__card .img, .logo-split__img .img, .elementos__img .img, .cores__img .img, .tipo__img .img').forEach((m) =>
@@ -274,6 +321,8 @@ function setupScroll() {
   gsap.fromTo('.founders__logo .l', { yPercent: 80, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.07, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.founders__equals', start: 'top 85%' } });
   gsap.fromTo('.founders__logo .shard', { x: -300 }, { x: 0, stagger: 0.08, duration: 1, delay: 0.4, ease: 'expo.out', scrollTrigger: { trigger: '.founders__equals', start: 'top 85%' } });
 
+  conceitoTimeline();
+
   gsap.fromTo('.panel', { y: 100, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.12, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.panels', start: 'top 85%' } });
   gsap.fromTo('.stripe', { y: 50, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.05, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.stripes', start: 'top 90%' } });
   gsap.fromTo('.gradbar', { scaleX: 0 }, { scaleX: 1, transformOrigin: 'left', duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.gradbar', start: 'top 95%' } });
@@ -286,6 +335,57 @@ function setupScroll() {
   gsap.fromTo('.cm-ast', { rotate: -180, scale: 0 }, { rotate: 0, scale: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '.credito__mark', start: 'top 85%' } });
   gsap.fromTo('.credito__list li', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.credito__list', start: 'top 92%' } });
   addEventListener('load', () => ST.refresh());
+}
+
+// A história monta a logo: letras → VÍ e RA → de uma pra outra e de volta → recortes → Movimento. Ação.
+function conceitoTimeline() {
+  const root = $('.clogo');
+  const L = (id) => $(`.l[data-l="${id}"] path`, root);
+  const letters = $$('.l', root), shards = $$('.shard', root);
+  const caps = $$('.ccap'), steps = $$('.csteps li');
+  const arc1 = $('.arc--1'), arc2 = $('.arc--2'), orb = $('.orb');
+  const len1 = arc1.getTotalLength(), len2 = arc2.getTotalLength();
+  gsap.set(arc1, { strokeDasharray: len1, strokeDashoffset: len1 });
+  gsap.set(arc2, { strokeDasharray: len2, strokeDashoffset: len2 });
+  gsap.set(orb, { opacity: 0 });
+  const along = (path, len) => function () { const p = path.getPointAtLength(this.targets()[0].p * len); orb.setAttribute('cx', p.x); orb.setAttribute('cy', p.y); };
+  const SH_FROM = [[-500, 0], [-500, 0], [500, 0], [0, 400]];
+  const cap = (i, at) => tl.to(caps, { opacity: (k) => (k === i ? 1 : 0), duration: 0.35 }, at);
+
+  const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: {
+    trigger: '.conceito', start: 'top top', end: 'bottom bottom', scrub: 1,
+    onUpdate: (s) => { const i = Math.min(5, Math.floor(s.progress * 6)); steps.forEach((li, k) => li.classList.toggle('is-on', k <= i)); },
+  } });
+  // 1 · letras surgem sobre as linhas-guia
+  tl.fromTo('.cguides .gl', { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0)
+    .fromTo(letters, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, stagger: 0.12, duration: 0.7 }, 0)
+    .fromTo(shards, { x: (i) => SH_FROM[i][0], y: (i) => SH_FROM[i][1], opacity: 0 }, { x: (i) => SH_FROM[i][0], y: (i) => SH_FROM[i][1], opacity: 0, duration: 0.01 }, 0);
+  cap(0, 0.2);
+  // 2 · VÍ de Vitória, RA de Raquel
+  tl.to([L('v'), L('i')], { fill: C.motion, duration: 0.6 }, 1.4)
+    .to([L('r'), L('a')], { fill: C.lavender, duration: 0.6 }, 1.4)
+    .to([L('d'), L('e')], { opacity: 0.2, duration: 0.6 }, 1.4)
+    .fromTo('.ctag', { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.15, duration: 0.5 }, 1.6);
+  cap(1, 1.5);
+  // 3 · de Vitória pra Raquel
+  tl.to(orb, { opacity: 1, duration: 0.2 }, 2.8)
+    .to(arc1, { strokeDashoffset: 0, duration: 1.2, ease: 'none' }, 2.8)
+    .fromTo({ p: 0 }, { p: 0 }, { p: 1, duration: 1.2, ease: 'none', onUpdate: along(arc1, len1) }, 2.8);
+  cap(2, 2.8);
+  // 4 · de Raquel pra Vitória
+  tl.to(arc2, { strokeDashoffset: 0, duration: 1.2, ease: 'none' }, 4.3)
+    .fromTo({ p: 0 }, { p: 0 }, { p: 1, duration: 1.2, ease: 'none', onUpdate: along(arc2, len2) }, 4.3);
+  cap(3, 4.3);
+  // 5 · o caminho vira os recortes em degradê
+  tl.to([orb, arc1, arc2, '.ctag'], { opacity: 0, duration: 0.5 }, 5.8)
+    .to($$('.l path', root), { fill: C.white, opacity: 1, duration: 0.6 }, 5.8)
+    .to(shards, { x: 0, y: 0, opacity: 1, stagger: 0.18, duration: 0.8, ease: 'expo.out' }, 6.1);
+  cap(4, 5.9);
+  // 6 · Movimento. Ação.
+  tl.to('.cguides .gl', { opacity: 0, duration: 0.5 }, 7.3)
+    .fromTo(root, { scale: 1 }, { scale: 1.08, duration: 0.8 }, 7.3);
+  cap(5, 7.4);
+  tl.to({}, { duration: 0.6 });
 }
 
 setupScroll();

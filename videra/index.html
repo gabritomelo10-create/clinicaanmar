@@ -47,7 +47,10 @@
 
     <!-- 1 · Abertura: o cartão em cena, a logo por cima -->
     <section class="hero">
-      <div class="hero__media" data-mk="cartao" data-eager></div>
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__grad"></div>
+        <svg class="hero__pattern" preserveAspectRatio="xMidYMid slice"></svg>
+      </div>
       <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__content">
         <div class="hero__logo" data-logo></div>
@@ -94,6 +97,45 @@
       <figure class="founders__card" data-mk="cartao" data-crop></figure>
     </section>
 
+    <!-- 4b · Conceito do logotipo: a história monta a logo (rolagem fixa) -->
+    <section class="conceito" id="conceito">
+      <div class="conceito__pin">
+        <p class="eyebrow">Conceito do logotipo</p>
+        <div class="cstage">
+          <div class="clogo">
+            <div data-logo></div>
+            <svg class="cguides" viewBox="0 0 1900 541" aria-hidden="true">
+              <defs>
+                <linearGradient id="arcG1" x1="0" x2="1"><stop offset="0" stop-color="#FD8B20"/><stop offset="1" stop-color="#A094F6"/></linearGradient>
+                <linearGradient id="arcG2" x1="1" x2="0"><stop offset="0" stop-color="#A094F6"/><stop offset="1" stop-color="#FD8B20"/></linearGradient>
+                <radialGradient id="orbG"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#FD8B20"/><stop offset="1" stop-color="#FD8B20" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g class="gl">
+                <line x1="-80" y1="533" x2="1980" y2="533"/>
+                <line x1="-80" y1="163" x2="1980" y2="163"/>
+                <line x1="-80" y1="0" x2="1980" y2="0"/>
+                <text x="-80" y="525">base</text><text x="-80" y="155">altura-x</text>
+              </g>
+              <path class="arc arc--1" d="M300 -40 C 700 -330, 1200 -330, 1660 -40" stroke="url(#arcG1)"/>
+              <path class="arc arc--2" d="M1660 600 C 1200 880, 700 880, 300 600" stroke="url(#arcG2)"/>
+              <circle class="orb" r="46" cx="300" cy="-40" fill="url(#orbG)"/>
+            </svg>
+          </div>
+          <span class="ctag ctag--v"><b>VÍ</b>tória</span>
+          <span class="ctag ctag--r"><b>RA</b>quel</span>
+        </div>
+        <div class="ccaps">
+          <p class="ccap">Seis letras. Uma palavra que nasce de <b>duas pessoas.</b></p>
+          <p class="ccap"><b class="o">VÍ</b> de Vitória. <b class="p">RA</b> de Raquel.</p>
+          <p class="ccap">De Vitória pra Raquel.</p>
+          <p class="ccap">De Raquel pra Vitória.</p>
+          <p class="ccap">O caminho entre as duas vira marca: <b>recortes em degradê</b>, do laranja ao roxo.</p>
+          <p class="ccap ccap--big"><span class="grad">Movimento. Ação.</span></p>
+        </div>
+        <ol class="csteps" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+      </div>
+    </section>
+
     <!-- 5 · Pilares -->
     <section class="pilares" id="pilares">
       <div class="head">
@@ -106,7 +148,7 @@
     <!-- 6 · Logotipo -->
     <section class="identidade" id="identidade">
       <div class="head head--row">
-        <div><p class="eyebrow">Logotipo</p><h2 class="h2">Movimento.<br><span class="grad">Ação.</span></h2></div>
+        <div><p class="eyebrow">Logotipo</p><h2 class="h2">Versões<br><span class="grad">da logo.</span></h2></div>
         <div class="versions" role="tablist">
           <button role="tab" aria-selected="true" data-v="principal">Branca principal</button>
           <button role="tab" aria-selected="false" data-v="preto-principal">Preto principal</button>
@@ -148,11 +190,15 @@
 
     <!-- 9 · Elementos gráficos -->
     <section class="elementos">
+      <div class="head">
+        <p class="eyebrow">Elementos gráficos</p>
+        <h2 class="h2">Uma forma para<br>cada <span class="grad">valor.</span></h2>
+      </div>
+      <div class="values"></div>
       <div class="elementos__grid">
         <div>
-          <p class="eyebrow">Elementos gráficos</p>
-          <h2 class="h2">Energia, profundidade, <span class="grad">memórias.</span></h2>
-          <div class="legend"><span data-k="star">energia</span><span data-k="tri">profundidade</span><span data-k="frame">memórias</span></div>
+          <p class="elementos__lead">Juntos, os três valores formam o pattern da marca. Passe o mouse para ver cada forma trocar de lugar.</p>
+          <div class="legend"><span data-k="star">Energia</span><span data-k="tri">Profundidade</span><span data-k="frame">Memórias</span></div>
           <div class="tiles" aria-label="Pattern interativo"></div>
         </div>
         <figure class="elementos__img" data-mk="papelaria"></figure>

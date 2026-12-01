@@ -50,11 +50,13 @@ Também funciona em qualquer hospedagem estática (GitHub Pages, Netlify, Vercel
 
 Página da marca **VÍDERA Publicidade** (“Extrair o melhor de cada marca”), feita a partir do brandbook e dos arquivos da pasta VÍDERA PUBLICIDADE no Drive da BRITTO* GROUP. Apresentação guiada por imagens: cada seção traz um mockup oficial, com pouco texto, na fonte da marca (Bricolage Grotesque).
 
-- **Abertura** sobre o mockup dos cartões, com a logo (vetorizada de `LOGO PRETO.png`) montando os recortes em degradê.
+- **Abertura** com o pattern oficial (estrela, triângulo e quadro) sobre o degradê da marca; as formas acendem sob o mouse. A logo (vetorizada de `LOGO PRETO.png`) monta os recortes em degradê.
+- **Conceito do logotipo**: a história monta a logo — VÍ de Vitória, RA de Raquel, de uma pra outra e de volta, o caminho vira os recortes em degradê: “Movimento. Ação.”
 - **Origem** (VIDERE → VÍDERA → VIDA) com a agenda entrando em foco; frase-manifesto sobre a camiseta.
 - **Fundadoras**: cards da Ana Vitória e da Raquel Cabral (VÍ + RA = vídera).
 - **Pilares** em painéis com imagem que se abrem e mostram a “guerra contra”.
-- **Logotipo** (4 versões), **cores**, **tipografia**, **elementos gráficos** interativos, **promessa**.
+- **Elementos gráficos**: uma forma para cada valor — estrela = Energia, triângulo = Profundidade, quadro = Memórias — e o pattern interativo.
+- **Logotipo** (4 versões), **cores**, **tipografia** e **promessa**.
 - **Showroom 3D**: cartões, agenda, copo e crachá. **Aplicações**: mosaico com todos os mockups.
 - Créditos BRITTO* GROUP no topo, em uma seção final e no rodapé.
 

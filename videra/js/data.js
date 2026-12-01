@@ -25,7 +25,8 @@ export const PILLARS = [
 
 // Formas dos elementos gráficos, em caixa 100×100.
 export const SHAPES = {
-  star: 'M50 0A50 50 0 0 1 100 50A50 50 0 0 0 50 100A50 50 0 0 0 0 50A50 50 0 0 1 50 0Z',
+  // estrela de 4 pontas: quatro arcos côncavos centrados nos cantos do quadrado
+  star: 'M50 0A50 50 0 0 0 100 50A50 50 0 0 0 50 100A50 50 0 0 0 0 50A50 50 0 0 0 50 0Z',
   tri: 'M9 10H91L50 92Z',
   frame: 'M8 7H92V67H8Z',
 };
