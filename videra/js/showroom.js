@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { logoMesh, makeRenderer, studio, bokeh, onVisible } from './three-common.js';
+import { makeRenderer, studio, bokeh, onVisible } from './three-common.js';
 import * as T from './textures.js';
 
 const gsap = window.gsap;
@@ -8,7 +8,7 @@ const tw = (o, v) => (gsap ? gsap.to(o, v) : Object.assign(o, v));
 const tex = (c, rep) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; };
 const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.75, ...o });
 const shadows = (g) => { g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); return g; };
-const gradMetal = () => new THREE.MeshPhysicalMaterial({ color: 0x8a00f5, roughness: 0.3, metalness: 0.6, iridescence: 1, iridescenceIOR: 1.8, clearcoat: 1 });
+const gradMetal = () => new THREE.MeshStandardMaterial({ color: 0x6a3fa0, roughness: 0.35, metalness: 0.5 });
 
 function cards() {
   const g = new THREE.Group();
@@ -85,25 +85,8 @@ function badge() {
     } };
 }
 
-function letreiro(lights) {
-  const g = new THREE.Group();
-  const wall = new THREE.Mesh(new THREE.BoxGeometry(11, 5, 0.2), std({ color: 0x1d1c1b, roughness: 0.9 }));
-  wall.position.set(0, 1.7, -0.7); wall.receiveShadow = true;
-  const logo = logoMesh({ width: 5.2, depth: 120 });
-  logo.position.set(0, 1.6, -0.35);
-  logo.castShadow = true;
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5), new THREE.MeshBasicMaterial({ map: tex(T.glow('253,139,32')), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-  halo.position.set(-1.2, 1.6, -0.59);
-  const halo2 = new THREE.Mesh(new THREE.PlaneGeometry(9, 4.5), new THREE.MeshBasicMaterial({ map: tex(T.glow('138,0,245')), transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-  halo2.position.set(1.4, 1.6, -0.59);
-  g.add(wall, halo, halo2, logo);
-  let on = false;
-  return { group: g, float: null, target: [0, 1.4, 0], dist: 10, name: 'Letreiro', desc: 'Logo em letra-caixa. Clique para acender o neon.',
-    action() { on = !on; tw(halo.material, { opacity: on ? 1 : 0, duration: 1 }); tw(halo2.material, { opacity: on ? 1 : 0, duration: 1 }); lights.night(on); } };
-}
-
 export async function initShowroom({ canvas, tabs, nameEl, descEl, loadingEl }) {
-  try { await Promise.all([document.fonts.load('900 80px Archivo'), document.fonts.load('italic 50px "Instrument Serif"')]); } catch (e) { /* usa fonte reserva */ }
+  try { await Promise.all([document.fonts.load('800 80px "Bricolage Grotesque"')]); } catch (e) { /* usa fonte reserva */ }
   const renderer = makeRenderer(canvas);
   renderer.toneMappingExposure = 0.9;
   renderer.shadowMap.enabled = true;
@@ -125,14 +108,13 @@ export async function initShowroom({ canvas, tabs, nameEl, descEl, loadingEl }) 
   const rimO = new THREE.PointLight(0xfd8b20, 40, 16, 1.5); rimO.position.set(-4, 3, -2);
   const rimP = new THREE.PointLight(0x8a00f5, 50, 16, 1.5); rimP.position.set(4, 2, -3);
   scene.add(amb, key, rimO, rimP);
-  const lights = { night(on) { tw(amb, { intensity: on ? 0.05 : 0.35, duration: 1 }); tw(key, { intensity: on ? 0.15 : 2, duration: 1 }); tw(scene, { environmentIntensity: on ? 0.1 : 0.45, duration: 1 }); } };
 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.45 }));
   floor.rotation.x = -Math.PI / 2; floor.position.y = -0.8; floor.receiveShadow = true;
   scene.add(floor);
   const dust = bokeh(120, [16, 8, 12]); dust.position.y = 1.2; scene.add(dust);
 
-  const items = [cards(), agenda(), cup(), badge(), letreiro(lights)];
+  const items = [cards(), agenda(), cup(), badge()];
   items.forEach((it) => { it.group.visible = false; it.group.scale.setScalar(0.001); scene.add(it.group); });
   let cur = -1;
   function show(i) {
@@ -141,7 +123,6 @@ export async function initShowroom({ canvas, tabs, nameEl, descEl, loadingEl }) 
     if (prev) {
       if (gsap) gsap.to(prev.group.scale, { x: 0.001, y: 0.001, z: 0.001, duration: 0.5, ease: 'expo.in', onComplete: () => (prev.group.visible = false) });
       else prev.group.visible = false;
-      if (prev.name === 'Letreiro') lights.night(false);
     }
     cur = i;
     const it = items[i];

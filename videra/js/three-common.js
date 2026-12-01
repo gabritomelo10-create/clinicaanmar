@@ -1,35 +1,5 @@
 import * as THREE from 'three';
-import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { VB, LETTERS } from './paths.js';
-import { drawLogo } from './logo.js';
-
-// Logo VÍDERA extrudada. A face frontal recebe a arte da logo (com os recortes em degradê)
-// como textura: as UVs das tampas da ExtrudeGeometry são as próprias coordenadas do SVG.
-export function logoMesh({ width = 6, depth = 90, faceFill = '#F7F4EF', side } = {}) {
-  const data = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg">${LETTERS.map((l) => `<path d="${l.d}"/>`).join('')}</svg>`);
-  const shapes = data.paths.flatMap((p) => SVGLoader.createShapes(p));
-  const geo = new THREE.ExtrudeGeometry(shapes, { depth, curveSegments: 16, bevelEnabled: true, bevelThickness: 6, bevelSize: 4, bevelSegments: 4 });
-
-  const c = document.createElement('canvas');
-  c.width = 2048; c.height = Math.round(2048 * VB[1] / VB[0]);
-  const x = c.getContext('2d');
-  x.fillStyle = faceFill; x.fillRect(0, 0, c.width, c.height);
-  drawLogo(x, 0, 0, c.width, { fill: faceFill, shards: true });
-  const tex = new THREE.CanvasTexture(c);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 8;
-  tex.repeat.set(1 / VB[0], -1 / VB[1]);
-  tex.offset.set(0, 1);
-
-  const face = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.32, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12 });
-  const sideMat = side || new THREE.MeshPhysicalMaterial({ color: 0x2a2433, roughness: 0.28, metalness: 0.7, clearcoat: 0.6, iridescence: 0.6, iridescenceIOR: 1.6 });
-  geo.rotateX(Math.PI);
-  geo.center();
-  const s = width / VB[0];
-  geo.scale(s, s, s);
-  return new THREE.Mesh(geo, [face, sideMat]);
-}
 
 export function makeRenderer(canvas) {
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });

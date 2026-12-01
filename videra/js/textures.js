@@ -28,8 +28,8 @@ export function cardDark(name = 'RAQUEL CABRAL') {
   x.fillStyle = '#2B2A28'; x.fillRect(0, 0, 1750, 1000); grain(x, 1750, 1000, .06);
   shapeGrid(x, 980, 120, 520, 140, 140, 'rgba(247,244,239,.25)', 2);
   drawLogo(x, 150, 170, 640, { fill: C.white });
-  x.fillStyle = C.motion; x.font = '900 86px Archivo, Arial, sans-serif'; x.fillText(name, 150, 520);
-  x.fillStyle = 'rgba(247,244,239,.75)'; x.font = '400 46px Archivo, Arial, sans-serif'; x.fillText('VÍDERA FOUNDER', 150, 590);
+  x.fillStyle = C.motion; x.font = '800 86px "Bricolage Grotesque", Arial, sans-serif'; x.fillText(name, 150, 520);
+  x.fillStyle = 'rgba(247,244,239,.75)'; x.font = '400 46px "Bricolage Grotesque", Arial, sans-serif'; x.fillText('VÍDERA FOUNDER', 150, 590);
   x.fillText('@viderapublicidade', 150, 700);
   x.fillStyle = grad(x, 0, 0, 1750, 0); x.fillRect(0, 960, 1750, 40);
   return c;
@@ -51,11 +51,11 @@ export function agendaCover() {
   x.fillStyle = '#F4F2EE'; x.fillRect(0, 880, 1000, 600);
   x.fillStyle = '#262523'; x.fillRect(1000, 520, 1100, 960); grain(x, W, H, .02);
   drawLogo(x, 1150, 820, 800, { fill: C.white });
-  x.fillStyle = '#262523'; x.font = '300 88px Archivo, Arial, sans-serif';
+  x.fillStyle = '#262523'; x.font = '300 88px "Bricolage Grotesque", Arial, sans-serif';
   x.fillText('Se não for', 110, 1080); x.fillText('com', 110, 1180);
-  x.font = '900 88px Archivo, Arial, sans-serif'; x.fillText('ENERGIA,', 300, 1180);
-  x.font = '300 88px Archivo, Arial, sans-serif'; x.fillText('não é', 110, 1280);
-  x.font = '900 88px Archivo, Arial, sans-serif'; x.fillText('VÍDERA!', 350, 1280);
+  x.font = '800 88px "Bricolage Grotesque", Arial, sans-serif'; x.fillText('ENERGIA,', 300, 1180);
+  x.font = '300 88px "Bricolage Grotesque", Arial, sans-serif'; x.fillText('não é', 110, 1280);
+  x.font = '800 88px "Bricolage Grotesque", Arial, sans-serif'; x.fillText('VÍDERA!', 350, 1280);
   x.fillStyle = grad(x, 0, 0, W, 0); x.fillRect(0, 1440, W, 40);
   return c;
 }
@@ -77,8 +77,8 @@ export function badgeFront() {
   x.fillStyle = 'rgba(247,244,239,.2)'; x.beginPath(); x.roundRect(400, 70, 200, 34, 17); x.fill();
   shapeGrid(x, 0, 1060, 1000, 330, 165, 'rgba(247,244,239,.22)', 2);
   drawLogo(x, 120, 300, 760, { fill: C.white });
-  x.fillStyle = C.motion; x.font = '900 70px Archivo, Arial, sans-serif'; x.textAlign = 'center'; x.fillText('EQUIPE VÍDERA', 500, 760);
-  x.fillStyle = 'rgba(247,244,239,.7)'; x.font = 'italic 52px "Instrument Serif", Georgia, serif'; x.fillText('Extrair o melhor de cada marca.', 500, 850);
+  x.fillStyle = C.motion; x.font = '800 70px "Bricolage Grotesque", Arial, sans-serif'; x.textAlign = 'center'; x.fillText('EQUIPE VÍDERA', 500, 760);
+  x.fillStyle = 'rgba(247,244,239,.7)'; x.font = '400 46px "Bricolage Grotesque", Arial, sans-serif'; x.fillText('Extrair o melhor de cada marca.', 500, 850);
   x.fillStyle = grad(x, 0, 0, 1000, 0); x.fillRect(0, 1500, 1000, 60);
   return c;
 }

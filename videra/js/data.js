@@ -34,15 +34,27 @@ export const driveImg = (id, w = 1600) => `https://lh3.googleusercontent.com/d/$
 export const driveThumb = (id, w = 1600) => `https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
 export const driveView = (id) => `https://drive.google.com/file/d/${id}/view`;
 
-// `local`: cópia leve no repositório; `id`: arquivo original no Drive.
-export const MOCKUPS = [
-  { id: '1w7tAhg1hHsG8pBcHxnPDS6Idsa-IcWDq', local: 'assets/mockup-cartao.jpg', name: 'Cartões de visita', spec: 'Versões escura e clara · recorte em degradê na borda' },
-  { id: '1-vbCeBrCJ02rqEh-OdAa1VIGG9qSK2z-', local: 'assets/mockup-agenda.jpg', name: 'Agenda', spec: '“Se não for com energia, não é VÍDERA!”' },
-  { id: '1Dt1iA2SoTzH11iK6c9iB-rf5zmXQDony', local: 'assets/mockup-camisa.jpg', name: 'Camiseta', spec: 'Logo branca e faixa em degradê nos ombros' },
-  { id: '1pK1TU0Ur13K375Yii-5kyNJypVw2C4Jr', name: 'Papelaria', spec: 'Conjunto institucional' },
-  { id: '1igdNdV_d7mqtG4DB8_V9XEOrEGeig3tZ', name: 'Crachá', spec: 'Identificação da equipe' },
-  { id: '1tmTt3Pzc6IVv-WZY6ygMMLM5-9wDAW_5', name: 'Copos', spec: 'Três versões de estampa' },
-  { id: '1zVSCg9gRYl6AfB_T1kvbECV3ZocFHKnf', name: 'Pôsteres', spec: 'Peças de parede e campanha' },
+// `local`: cópia leve no repositório; `id`: arquivo original no Drive (público).
+export const MK = {
+  cartao: { id: '1w7tAhg1hHsG8pBcHxnPDS6Idsa-IcWDq', local: 'assets/mockup-cartao.jpg', name: 'Cartões de visita', spec: 'Versões escura e clara, borda em degradê' },
+  agenda: { id: '1-vbCeBrCJ02rqEh-OdAa1VIGG9qSK2z-', local: 'assets/mockup-agenda.jpg', name: 'Agenda', spec: '“Se não for com energia, não é VÍDERA!”' },
+  camisa: { id: '1Dt1iA2SoTzH11iK6c9iB-rf5zmXQDony', local: 'assets/mockup-camisa.jpg', name: 'Camiseta', spec: 'Logo branca e faixa em degradê nos ombros' },
+  papelaria: { id: '1pK1TU0Ur13K375Yii-5kyNJypVw2C4Jr', name: 'Papelaria', spec: 'Conjunto institucional' },
+  cracha: { id: '1igdNdV_d7mqtG4DB8_V9XEOrEGeig3tZ', name: 'Crachá', spec: 'Identificação da equipe' },
+  copos: { id: '1tmTt3Pzc6IVv-WZY6ygMMLM5-9wDAW_5', name: 'Copos', spec: 'Três versões de estampa' },
+  posters: { id: '1zVSCg9gRYl6AfB_T1kvbECV3ZocFHKnf', name: 'Pôsteres', spec: 'Peças de parede e campanha' },
+};
+export const CROPS = {
+  agenda: { ...MK.agenda, local: 'assets/crop-agenda.jpg' },
+  camisa: { ...MK.camisa, local: 'assets/crop-camisa.jpg' },
+  cartao: { ...MK.cartao, local: 'assets/crop-cartao.jpg' },
+};
+export const MOCKUPS = Object.values(MK);
+
+// Fotos das fundadoras: coloque os arquivos em videra/assets/ com estes nomes.
+export const FOUNDERS = [
+  { name: 'Ana Vitória', role: 'Founder', syl: 'VÍ', photo: 'assets/founder-ana.jpg', color: '#FD8B20' },
+  { name: 'Raquel Cabral', role: 'Founder', syl: 'RA', photo: 'assets/founder-raquel.jpg', color: '#A094F6' },
 ];
 
 export const PATTERN_IMG = '1_NsRRg6hAD2JbAhWcRxpKVF0v9DAnZTR';

@@ -48,15 +48,16 @@ Também funciona em qualquer hospedagem estática (GitHub Pages, Netlify, Vercel
 
 # VÍDERA · Brandbook interativo (`/videra/`)
 
-Página da marca **VÍDERA Publicidade** (“Extrair o melhor de cada marca”), feita a partir do brandbook e dos arquivos da pasta VÍDERA PUBLICIDADE no Drive da BRITTO* GROUP.
+Página da marca **VÍDERA Publicidade** (“Extrair o melhor de cada marca”), feita a partir do brandbook e dos arquivos da pasta VÍDERA PUBLICIDADE no Drive da BRITTO* GROUP. Apresentação guiada por imagens: cada seção traz um mockup oficial, com pouco texto, na fonte da marca (Bricolage Grotesque).
 
-- **Logo 3D** extrudada a partir da logo oficial (vetorizada de `LOGO PRETO.png`), com os recortes em degradê na face.
-- **Origem do nome**: VIDERE (latim) entrando em foco; VIDERE → VÍDERA → VIDA.
-- **Fundadoras**: VÍtoria + RAquel → VÍ de RA → vídera.
-- **Pilares** (Energia, Profundidade, Memórias) em cards que viram para mostrar a “guerra contra”.
-- **Logotipo** com 5 versões, **cores** com misturador laranja ↔ roxo, **elementos gráficos** interativos, **3P’s**, **voz da marca**.
-- **Showroom 3D**: cartões, agenda, copo, crachá e letreiro com neon.
-- **Aplicações**: mockups oficiais (cartão, agenda e camiseta com cópia local; os demais vêm do Drive).
+- **Abertura** sobre o mockup dos cartões, com a logo (vetorizada de `LOGO PRETO.png`) montando os recortes em degradê.
+- **Origem** (VIDERE → VÍDERA → VIDA) com a agenda entrando em foco; frase-manifesto sobre a camiseta.
+- **Fundadoras**: cards da Ana Vitória e da Raquel Cabral (VÍ + RA = vídera).
+- **Pilares** em painéis com imagem que se abrem e mostram a “guerra contra”.
+- **Logotipo** (4 versões), **cores**, **tipografia**, **elementos gráficos** interativos, **promessa**.
+- **Showroom 3D**: cartões, agenda, copo e crachá. **Aplicações**: mosaico com todos os mockups.
 - Créditos BRITTO* GROUP no topo, em uma seção final e no rodapé.
+
+**Fotos das fundadoras:** salve como `videra/assets/founder-ana.jpg` e `videra/assets/founder-raquel.jpg` (retrato, proporção 4:5). Enquanto não existirem, aparece um marcador com o nome.
 
 Endereço com o GitHub Pages ativado: `https://gabritomelo10-create.github.io/clinicaanmar/videra/`
